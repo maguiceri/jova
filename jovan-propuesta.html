@@ -98,7 +98,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{border-color:currentColor}
 @keyframes fadein{to{opacity:1}}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 .ap-head{position:absolute;left:0;right:0;text-align:center;opacity:0;z-index:4;pointer-events:none;padding-inline:20px}
-.ap-head h2{font-size:clamp(1.45rem,3vw,2.3rem)}
+.ap-head h2{font-size:clamp(1.45rem,3vw,2.3rem);text-wrap:balance;max-width:28ch;margin-inline:auto}
 .ap-head .kicker{display:block;margin-bottom:.7rem}
 .ap-card{position:absolute;left:0;top:0;text-decoration:none;transform-style:preserve-3d;will-change:transform;opacity:0;pointer-events:none;z-index:3}
 .ap-card>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;overflow:hidden}
@@ -136,7 +136,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{border-color:currentColor}
 .quote{background:var(--linen)}
 .quote.panel{padding:clamp(3.5rem,7vw,6.5rem)!important;margin-top:clamp(14px,3vw,40px)}
 .quote.panel>.wrap{padding:0;max-width:none;margin:0}
-.quote.panel blockquote{margin:0 auto;text-align:center;max-width:26ch}
+.quote.panel blockquote{margin:0 auto;text-align:center;max-width:34ch;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.3}
 .quote.panel .who{justify-content:center;flex-wrap:wrap;text-align:left}
 .quote blockquote{margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.2;max-width:24ch;text-wrap:balance}
 .quote .who{display:flex;gap:1rem;align-items:center;margin-top:2rem}
@@ -342,6 +342,120 @@ body[data-house="inicio"] main{padding-top:0}
 .bridge.panel{border-top:0}
 .cenefa{display:none!important}
 
+
+/* ---------- Healthcare: carrusel 3D y recorrido del frasco ---------- */
+#jarCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;display:none}
+body[data-house="healthcare"] #jarCanvas{display:block}
+.jslot{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jslot img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+body.gl3d .jslot img{opacity:0}
+.hc-car{display:grid;justify-items:center}
+.car-stage{position:relative;width:min(100%,62vh,560px);aspect-ratio:1}
+.car-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hc) 16%,transparent),transparent)}
+.car-slot{position:absolute;left:50%;bottom:9%;width:42%;aspect-ratio:.6;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),bottom .9s cubic-bezier(.2,.8,.2,1)}
+.car-slot[data-pos="1"]{left:83%;width:26%;bottom:21%}
+.car-slot[data-pos="2"]{left:17%;width:26%;bottom:21%}
+.car-ui{display:flex;align-items:center;gap:1.4rem;margin-top:.4rem}
+.car-arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--hc);background:var(--linen);color:var(--hc);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .3s,color .3s}
+.car-arr:hover{background:var(--hc);color:var(--linen)}
+.car-name{display:grid;justify-items:center;min-width:9.5rem}
+.car-name span{font-family:var(--f-serif);font-style:italic;color:var(--hc);font-size:1.05rem;line-height:1.2}
+.car-name b{font-family:var(--f-mark);font-weight:500;font-size:1.5rem;letter-spacing:.06em;line-height:1.1}
+.car-hint{margin:.6rem 0 0;font-size:.95rem;color:var(--mute);font-style:italic}
+.ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.ben-list{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.15rem}
+.ben-list li{position:relative;padding-left:1.8rem;max-width:46ch;line-height:1.45}
+.ben-list li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--hc)}
+.ben-list b{font-family:var(--f-mark);font-weight:500;font-size:.92rem;letter-spacing:.03em;color:var(--hc)}
+.drop{position:relative;margin-top:2.2rem}
+.drop>.link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;color:inherit;padding-inline:0}
+.drop>.link i{display:inline-block;transition:transform .3s}
+.drop>.link[aria-expanded="true"] i{transform:rotate(180deg)}
+.drop-menu{position:absolute;top:calc(100% + .7rem);left:0;z-index:5;background:var(--linen);border:1px solid var(--line);min-width:min(300px,80vw);padding:.4rem 0;box-shadow:0 24px 40px -24px rgba(20,24,40,.5)}
+.drop-menu a{display:block;padding:.75rem 1.2rem;font-family:var(--f-mark);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.drop-menu a:hover,.drop-menu a:focus-visible{background:var(--hc-tint);color:var(--hc)}
+.ben-jars{position:relative;aspect-ratio:1.2}
+.ben-jars::before{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:20%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hc) 14%,transparent),transparent)}
+.ben-jars .jslot{position:absolute;bottom:12%;width:28%;aspect-ratio:.6}
+.ben-jars .jslot[data-j="1"]{left:6%}
+.ben-jars .jslot[data-j="0"]{left:33%;width:34%;bottom:6%}
+.ben-jars .jslot[data-j="2"]{left:66%}
+.hc-stage{--np:13;height:calc(var(--np) * 60vh + 100vh);background:var(--tint,var(--hc-tint));transition:background .9s ease}
+.st-sticky{position:sticky;top:var(--hdr,76px);height:calc(100vh - var(--hdr,76px));display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(1.6rem,4vh,3rem)}
+.st-text{display:grid;align-items:center}
+.st-blk{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s,transform .6s,visibility 0s .6s}
+.st-blk.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .1s,transform .7s .1s}
+.st-num{font-family:var(--f-serif);font-style:italic;font-size:1.3rem;color:var(--accent)}
+.st-name{font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.02;margin-top:.15rem}
+.st-blk .kicker+.st-name{margin-top:.8rem}
+.st-tag{font-weight:600;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.3;margin:.8rem 0 0;max-width:32ch}
+.st-sub{font-family:var(--f-mark);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:1rem 0 0;line-height:1.5}
+.st-desc{font-size:1.02rem;line-height:1.5;max-width:48ch;margin:.8rem 0 0}
+.st-scroll{margin-top:2rem;font-family:var(--f-mark);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.st-scroll i{display:inline-block;font-style:normal;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.st-swap{display:grid}
+.st-a,.st-b{grid-area:1/1;transition:opacity .5s,transform .5s,visibility 0s}
+.st-b{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.st-blk.fin .st-a{opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.st-blk.fin .st-b{opacity:1;visibility:visible;transform:none;transition:opacity .6s .15s,transform .6s .15s}
+.st-hl{list-style:none;padding:1.2rem 0 0;margin:1.3rem 0 0;display:grid;border-top:1px solid color-mix(in srgb,var(--accent) 35%,transparent);counter-reset:h}
+.st-hl li{grid-area:1/1;opacity:0;transform:translateX(18px);transition:opacity .5s,transform .5s;display:grid;gap:.15rem;padding-left:3.2rem;position:relative;counter-increment:h}
+.st-hl li::before{content:counter(h,decimal-leading-zero) " / 03";position:absolute;left:0;top:.45em;font-family:var(--f-mark);font-size:.62rem;letter-spacing:.1em;color:var(--mute);width:2.8rem}
+.st-hl li.on{opacity:1;transform:none;transition:opacity .6s .1s,transform .6s .1s}
+.st-hl b{font-family:var(--f-mark);font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.2;color:var(--accent)}
+.st-hl span{font-size:1.05rem;line-height:1.4}
+.st-b .facts{margin-top:1.4rem}
+.st-b .r-cta{margin-top:1.5rem}
+.st-comp{margin-top:1.4rem;background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;color:var(--accent);padding-inline:0}
+.st-jar{position:relative;height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center}
+.st-main{height:min(72%,520px);aspect-ratio:.6;cursor:default}
+.st-main img{position:absolute;inset:0;opacity:0}
+.hc-stage[data-main="0"] .st-main img:nth-child(1),.hc-stage[data-main="1"] .st-main img:nth-child(2),.hc-stage[data-main="2"] .st-main img:nth-child(3){opacity:1}
+body.gl3d .hc-stage .st-main img{opacity:0}
+.st-shelf{display:flex;gap:1.6rem}
+.st-shelf button{display:grid;justify-items:center;gap:.3rem;background:none;border:0;padding:.3rem;cursor:pointer;color:var(--mute);min-width:44px}
+.st-shelf .jslot{width:34px;aspect-ratio:.6}
+.st-shelf small{font-family:var(--f-mark);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.st-shelf button[aria-current="true"]{color:var(--accent)}
+.st-shelf button[aria-current="true"] small{border-bottom:1px solid currentColor}
+.caps-en{margin:.6rem 0 0;font-family:var(--f-serif);font-style:italic;font-size:1.25rem;color:var(--hc)}
+.modal{position:fixed;inset:0;z-index:120;background:rgba(30,24,20,.45);display:grid;place-items:center;padding:16px}
+.modal-box{position:relative;background:var(--linen);width:min(560px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;padding:2rem clamp(1.2rem,4vw,2.4rem);border-radius:3px;box-shadow:0 0 0 1px var(--hc),0 0 0 7px var(--linen),0 0 0 8px color-mix(in srgb,var(--hc) 55%,transparent),0 40px 60px -30px rgba(0,0,0,.5)}
+.modal-box h3{font-size:1.6rem;margin-top:.3rem}
+.modal-note{margin:.5rem 0 1rem;color:var(--mute);font-size:.98rem}
+.modal-scroll{overflow:auto;border-top:1px solid var(--line)}
+.modal-x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--ink)}
+table.comp{width:100%;border-collapse:collapse;font-size:1rem}
+table.comp th{text-align:left;font-weight:500;padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--line)}
+table.comp td{text-align:right;white-space:nowrap;padding:.5rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.comp thead th,table.comp thead td{font-family:var(--f-mark);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400}
+table.comp tbody{border-top:5px solid var(--hc)}
+table.comp td+td{padding-left:1rem;width:4.2rem}
+.modal-foot{font-size:.85rem;color:var(--mute);margin:.9rem 0 0;line-height:1.4}
+body.gl3d .hc-stage .st-main img:nth-child(n){opacity:0}
+@media (max-width:820px){
+  .ben-grid{grid-template-columns:1fr}
+  .ben-jars{order:-1;width:min(100%,420px);margin-inline:auto}
+  .hc-stage{height:calc(var(--np) * 55vh + 100vh)}
+  .st-sticky{grid-template-columns:1fr;grid-template-rows:37% 1fr;gap:.6rem;align-items:start;padding-block:1.4rem .8rem}
+  .st-jar{order:-1;grid-template-rows:1fr;width:100%}
+  .st-main{height:76%}
+  .st-shelf{position:absolute;right:0;top:50%;transform:translateY(-50%);flex-direction:column;gap:.5rem}
+  .st-shelf .jslot{width:24px}
+  .st-text{align-items:start}
+  .st-tag{font-size:1.05rem;margin-top:.4rem}
+  .st-sub{display:none}
+  .st-desc{font-size:.95rem;line-height:1.42;margin-top:.5rem}
+  .st-hl{margin-top:.8rem;padding-top:.8rem}
+  .st-hl b{font-size:1.1rem}
+  .st-hl span{font-size:.95rem}
+  .st-b .facts{gap:.9rem 1.8rem;margin-top:1rem;padding-top:1rem}
+  .st-b .facts b{font-size:1.4rem}
+  .st-b .r-small{font-size:.95rem;margin-top:1rem}
+  .st-num{font-size:1.1rem}
+}
+
 /* ---------- imágenes animadas ----------
    .rv: al entrar en pantalla suben y aparecen, y la foto se asienta (de ampliada y desaturada a nítida). */
 .rv{opacity:0;transform:translateY(56px) scale(.96);transition:opacity .9s ease var(--rd,0s),transform 1.25s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
@@ -375,7 +489,7 @@ body[data-house="inicio"] main{padding-top:0}
       <div class="ap-hint" id="apHint">Desliza <i>↓</i></div>
       <div class="ap-head" id="apHead">
         <span class="kicker">¿Qué te trae hoy?</span>
-        <h2>Tres espacios, <em>una misma mirada</em></h2>
+        <h2>JOVAN: <em>Cuidado con un enfoque personalizado</em></h2>
       </div>
       <a class="ap-card" href="#healthcare" style="--c:var(--hc)">
         <div class="front"></div>
@@ -416,8 +530,8 @@ body[data-house="inicio"] main{padding-top:0}
   <div class="cenefa" aria-hidden="true"></div>
   <div class="quote sec panel">
     <div class="wrap">
-      <blockquote>«Cada fórmula empieza escuchando a la persona que la va a usar.»</blockquote>
-      <div class="who"><span class="dot">Foto</span><span>Química farmacéutica, fundadora de JOVAN · <a href="#sobre-mi">Conocerme</a> <span class="ph">Frase a confirmar</span></span></div>
+      <blockquote>«En JOVAN, cada fórmula tiene un propósito: responder a una necesidad concreta y hacer que el cuidado sea más fácil de integrar a tu día a día.»</blockquote>
+      <div class="who"><span class="dot">Foto</span><span>Química farmacéutica, fundadora de JOVAN · <a href="#sobre-mi">Conocerme</a></span></div>
     </div>
   </div>
 </section>
@@ -432,46 +546,146 @@ body[data-house="inicio"] main{padding-top:0}
         <p class="lead">El cuidado también está en lo que incorporas a tu rutina cada día. Por eso nuestra primera línea se llama Ritual: tres pasos, cada uno con su momento.</p>
         <a class="link" href="#healthcare" id="toRitual">Ver el ritual <i>↓</i></a>
       </div>
-      <div class="hc-trio" aria-label="Los tres potes del Ritual">
-        <figure><div class="arch"><img src="img/ritual-01-skin.jpg" alt="Ritual 01 Skin"></div><figcaption>01 · Skin</figcaption></figure>
-        <figure><div class="arch"><img src="img/ritual-02-balance.jpg" alt="Ritual 02 Balance"></div><figcaption>02 · Balance</figcaption></figure>
-        <figure><div class="arch"><img src="img/ritual-03-rest.jpg" alt="Ritual 03 Rest"></div><figcaption>03 · Rest</figcaption></figure>
+      <div class="hc-car" aria-label="Los tres potes del Ritual">
+        <div class="car-stage">
+          <button class="jslot car-slot" data-j="0" data-pos="0" aria-label="Conocer Ritual 01 Skin"><img src="img/ritual-01-skin.jpg" alt=""></button>
+          <button class="jslot car-slot" data-j="1" data-pos="1" aria-label="Conocer Ritual 02 Balance"><img src="img/ritual-02-balance.jpg" alt=""></button>
+          <button class="jslot car-slot" data-j="2" data-pos="2" aria-label="Conocer Ritual 03 Rest"><img src="img/ritual-03-rest.jpg" alt=""></button>
+        </div>
+        <div class="car-ui">
+          <button class="car-arr" id="carPrev" aria-label="Producto anterior">‹</button>
+          <div class="car-name" aria-live="polite"><span id="carNum">Ritual 01</span><b id="carName">Skin</b></div>
+          <button class="car-arr" id="carNext" aria-label="Producto siguiente">›</button>
+        </div>
+        <p class="car-hint">Toca el frasco para conocerlo</p>
       </div>
     </div>
   </div>
 
-  <div class="ritual sec panel" id="ritual">
-    <div class="wrap">
+  <div class="wrap sec hc-ben panel" id="ritual">
+    <div class="ben-grid">
       <div class="stack">
-        <span class="kicker">Ritual</span>
+        <span class="kicker">Ritual · The Ritual from Within</span>
         <h2 class="h2">Tres pasos, <em>tres momentos del día</em></h2>
+        <ul class="ben-list">
+          <li><b>Cuidado desde adentro.</b> Belleza y bienestar como parte de tu rutina.</li>
+          <li><b>Fórmulas para distintas etapas.</b> Una línea para adultos y una línea Ritual Kids.</li>
+          <li><b>Asesoría farmacéutica.</b> Fórmulas con registro sanitario DIGESA desarrolladas bajo la asesoría técnica de la Q.F. Niurka Jovanovich.</li>
+        </ul>
+        <div class="drop">
+          <button class="link" id="dropBtn" aria-expanded="false" aria-controls="dropMenu">Descubre la colección <i>↓</i></button>
+          <div class="drop-menu" id="dropMenu" hidden>
+            <a href="#healthcare" data-go="p0">Ritual 01 · Skin</a>
+            <a href="#healthcare" data-go="p1">Ritual 02 · Balance</a>
+            <a href="#healthcare" data-go="p2">Ritual 03 · Rest</a>
+            <a href="#healthcare" data-go="caps">Cápsulas · Flora, Vita, Seda</a>
+            <a href="#healthcare" data-go="kids">Ritual Kids</a>
+          </div>
+        </div>
       </div>
-      <div class="steps" role="group" aria-label="Pasos del ritual">
-        <button data-step="0"><span>01 · Mañana</span><b>Skin</b></button>
-        <button data-step="1"><span>02 · Con las comidas</span><b>Balance</b></button>
-        <button data-step="2"><span>03 · Noche</span><b>Rest</b></button>
-        <i class="bar" id="rBar"></i>
+      <div class="ben-jars">
+        <button class="jslot" data-j="1" data-go="p1" aria-label="Conocer Ritual 02 Balance"><img src="img/ritual-02-balance.jpg" alt=""></button>
+        <button class="jslot" data-j="0" data-go="p0" data-z="60" aria-label="Conocer Ritual 01 Skin"><img src="img/ritual-01-skin.jpg" alt=""></button>
+        <button class="jslot" data-j="2" data-go="p2" aria-label="Conocer Ritual 03 Rest"><img src="img/ritual-03-rest.jpg" alt=""></button>
       </div>
-      <div class="r-body">
-        <div class="r-photo" id="rPhoto"></div>
-        <div class="r-info">
-          <div class="num" id="rNum"></div>
-          <h3 id="rName"></h3>
-          <p class="desc" id="rDesc"></p>
-          <p class="ings" id="rIngs"></p>
-          <div id="rExtra"></div>
-          <div class="facts" id="rFacts"></div>
-          <div class="r-cta" id="rCta"></div>
-          <p class="r-small" id="rSmall"></p>
+    </div>
+  </div>
+
+  <section class="hc-stage panel" id="hcStage" aria-label="Los productos del Ritual">
+    <div class="st-sticky">
+      <div class="st-text">
+        <article class="st-blk on">
+          <span class="kicker">Ritual · JOVAN Healthcare</span>
+          <h2 class="st-name">The Beauty Ritual <em>from Within</em></h2>
+          <p class="st-desc">Ritual es la línea de suplementos de Jovan Healthcare que nació de una idea sencilla: el cuidado también empieza desde adentro. Formulamos cada producto pensando en cómo acompañar tu bienestar y el cuidado de tu belleza de una forma que puedas integrar a tu día a día.</p>
+          <p class="st-scroll">Sigue bajando <i>↓</i></p>
+        </article>
+
+        <article class="st-blk">
+          <span class="st-num">Ritual 01</span>
+          <h2 class="st-name">Skin</h2>
+          <p class="st-tag">Tu ritual de belleza para cuidar la piel desde adentro.</p>
+          <div class="st-swap">
+            <div class="st-a">
+              <p class="st-sub">12 g de péptidos de colágeno tipo I y III por porción</p>
+              <p class="st-desc">Ritual Skin es una fórmula en polvo pensada para incorporar el cuidado de la piel a tu rutina diaria. Su fórmula combina péptidos de colágeno con resveratrol, vitaminas C y E, y se complementa con NAD, biotina y zinc.</p>
+              <ol class="st-hl">
+                <li><b>Colágeno tipo I y III</b><span>12 g de péptidos por porción.</span></li>
+                <li><b>Resveratrol + vitaminas C y E</b><span>La combinación que distingue el enfoque antioxidante de Ritual Skin.</span></li>
+                <li><b>NAD + biotina + zinc</b><span>Una selección que complementa la fórmula.</span></li>
+              </ol>
+            </div>
+            <div class="st-b">
+              <div class="facts"><div><b>900 g</b><span>pote</span></div><div><b>15 g</b><span>por porción</span></div><div><b>60</b><span>porciones</span></div><div><b>S/ 150</b><span>precio</span></div></div>
+              <div class="r-cta"><a class="btn" href="#consulta">Pedir Ritual Skin</a></div>
+              <p class="r-small">La constancia hace la diferencia: los estudios con colágeno hidrolizado reportan mejoras a partir de las 8 a 12 semanas de consumo diario.</p>
+              <button class="link st-comp" id="compOpen" aria-haspopup="dialog">Ver composición completa <i>+</i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="st-blk">
+          <span class="st-num">Ritual 02</span>
+          <h2 class="st-name">Balance</h2>
+          <p class="st-tag">Tu ritual de bienestar digestivo para acompañar tus comidas.</p>
+          <div class="st-swap">
+            <div class="st-a">
+              <p class="st-desc"><b>Ritual Balance</b> es una forma fácil de incorporar el vinagre de manzana a tu rutina. Su fórmula en polvo combina <b>vinagre de manzana, fibra soluble de pectina y extracto de aloe vera</b> en una bebida de sabor suave a manzana. Está especialmente formulada para <b>acompañar tus comidas y sumar fibra soluble a tu alimentación</b>, un gesto sencillo para cuidar tu bienestar digestivo si a veces sientes hinchazón o pesadez después de comer.</p>
+              <ol class="st-hl">
+                <li><b>Vinagre de manzana</b><span>Una forma fácil de incorporarlo a tu rutina.</span></li>
+                <li><b>Fibra soluble de pectina</b><span>Para sumar fibra soluble a tu alimentación.</span></li>
+                <li><b>Extracto de aloe vera</b><span>En una bebida de sabor suave a manzana.</span></li>
+              </ol>
+            </div>
+            <div class="st-b">
+              <div class="facts"><div><b>450 g</b><span>pote</span></div></div>
+              <div class="r-cta"><span class="ph">Precio y disponibilidad a confirmar</span></div>
+              <p class="r-small">Pensado para acompañar tus comidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="st-blk">
+          <span class="st-num">Ritual 03</span>
+          <h2 class="st-name">Rest</h2>
+          <p class="st-tag">Tu ritual de noche para cerrar el día en equilibrio.</p>
+          <div class="st-swap">
+            <div class="st-a">
+              <p class="st-desc">Ritual Rest está especialmente formulado para reunir en una sola bebida cuatro formas de magnesio: bisglicinato, treonato, malato y citrato, acompañadas de vitamina B6. La fórmula nace de una idea sencilla: aprovechar la versatilidad del magnesio en un ritual nocturno. Un momento para relajar el cuerpo, bajar el ritmo y prepararte para descansar.</p>
+              <ol class="st-hl">
+                <li><b>Relajación muscular</b></li>
+                <li><b>Descanso nocturno</b></li>
+                <li><b>Equilibrio diario</b></li>
+              </ol>
+            </div>
+            <div class="st-b">
+              <div class="facts"><div><b>450 g</b><span>pote</span></div><div><b>30</b><span>porciones</span></div><div><b>1,5 meses</b><span>de ritual</span></div><div><b>S/ 90</b><span>precio</span></div></div>
+              <div class="r-cta"><a class="btn" href="#consulta">Pedir Ritual Rest</a></div>
+              <p class="r-small">Los tiempos en que se notan los beneficios son referenciales y varían según la persona.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="st-jar">
+        <div class="jslot st-main" id="stMain" data-z="40"><img src="img/ritual-01-skin.jpg" alt=""><img src="img/ritual-02-balance.jpg" alt=""><img src="img/ritual-03-rest.jpg" alt=""></div>
+        <div class="st-shelf" role="group" aria-label="Ir a cada producto">
+          <button data-go="p0"><span class="jslot" data-j="0"><img src="img/ritual-01-skin.jpg" alt=""></span><small>Skin</small></button>
+          <button data-go="p1"><span class="jslot" data-j="1"><img src="img/ritual-02-balance.jpg" alt=""></span><small>Balance</small></button>
+          <button data-go="p2"><span class="jslot" data-j="2"><img src="img/ritual-03-rest.jpg" alt=""></span><small>Rest</small></button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="cenefa" aria-hidden="true"></div>
-  <div class="wrap sec panel">
+  <div class="wrap sec panel" id="caps">
     <div class="split" style="align-items:end">
-      <h2 class="h2">La colección <em>en cápsulas</em></h2>
+      <div class="stack">
+        <span class="kicker">JOVAN Healthcare · La colección en cápsulas</span>
+        <h2 class="h2">Tu ritual desde adentro <em>toma una nueva forma</em></h2>
+        <p class="caps-en">The Ritual from Within</p>
+      </div>
       <p class="lead">Ritual le da estructura a tu día. Las cápsulas amplían esa idea con fórmulas enfocadas en necesidades concretas.</p>
     </div>
     <div class="caps" id="capsGrid"></div>
@@ -664,6 +878,17 @@ body[data-house="inicio"] main{padding-top:0}
   </div>
 </footer>
 
+<div class="modal" id="compModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="compT">
+    <button class="modal-x" id="compClose" aria-label="Cerrar">×</button>
+    <span class="kicker">Ritual 01 · Skin</span>
+    <h3 id="compT">Composición completa</h3>
+    <p class="modal-note">1 scoop (15 g) · 60 porciones por envase</p>
+    <div class="modal-scroll"><table class="comp"><thead><tr><th scope="col">Por porción</th><td>Cantidad</td><td>% VD*</td></tr></thead><tbody><tr><th scope="row">Calorías</th><td>49</td><td></td></tr></tbody><tbody><tr><th scope="row">Grasa total</th><td>0 g</td><td>0%</td></tr><tr><th scope="row">Carbohidratos totales</th><td>0,3 g</td><td>0%</td></tr><tr><th scope="row">Azúcares totales</th><td>0 g</td><td>—</td></tr><tr><th scope="row">Proteínas</th><td>12 g</td><td>24%</td></tr></tbody><tbody><tr><th scope="row">Colágeno hidrolizado</th><td>12.000 mg</td><td>—</td></tr><tr><th scope="row">Resveratrol (atomizado en polvo de uva)</th><td>20 mg</td><td>—</td></tr><tr><th scope="row">NAD+</th><td>5 mg</td><td>—</td></tr><tr><th scope="row">Hierro (fumarato ferroso)</th><td>1,8 mg</td><td>13%</td></tr><tr><th scope="row">Zinc (óxido de zinc)</th><td>3,5 mg</td><td>32%</td></tr></tbody><tbody><tr><th scope="row">Vitamina A (palmitato)</th><td>180 mcg</td><td>20%</td></tr><tr><th scope="row">Vitamina C (ácido ascórbico)</th><td>80 mg</td><td>89%</td></tr><tr><th scope="row">Vitamina D3 (colecalciferol)</th><td>5 mcg</td><td>50%</td></tr><tr><th scope="row">Vitamina B1 (tiamina)</th><td>0,096 mg</td><td>8%</td></tr><tr><th scope="row">Vitamina B2 (riboflavina)</th><td>0,156 mg</td><td>12%</td></tr><tr><th scope="row">Vitamina B3 (niacinamida)</th><td>1,6 mg</td><td>10%</td></tr><tr><th scope="row">Vitamina B6 (piridoxina)</th><td>0,2 mg</td><td>12%</td></tr><tr><th scope="row">Vitamina B7 (biotina)</th><td>12 mcg</td><td>40%</td></tr><tr><th scope="row">Vitamina B9 (ácido fólico)</th><td>32 mcg</td><td>8%</td></tr><tr><th scope="row">Vitamina B12 (cianocobalamina)</th><td>0,336 mcg</td><td>14%</td></tr><tr><th scope="row">Vitamina K1</th><td>13 mcg</td><td>11%</td></tr><tr><th scope="row">Vitamina E</th><td>1,9 mg</td><td>13%</td></tr></tbody></table><p class="modal-foot">* El % de Valor Diario indica cuánto aporta un nutriente en una porción a una dieta diaria de 2.000 calorías. — Valor diario no establecido.</p></div>
+  </div>
+</div>
+<canvas id="jarCanvas" aria-hidden="true"></canvas>
+
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -808,39 +1033,58 @@ function armReveal(view){
 }
 requestAnimationFrame(()=>{armReveal(document.querySelector(`[data-view="${current}"]`));});
 
-/* ---------- Ritual ---------- */
-const RITUAL=[
- {img:'amb-skin-terrazo.jpg',n:'01 · Mañana',name:'Skin',color:'#9C4E57',tint:'#F3E6E1',
-  desc:'Péptidos de colágeno tipo I y III con resveratrol. Apoya la elasticidad, la firmeza y la hidratación de la piel desde dentro.',
-  ings:'Péptidos de colágeno tipo I y III · Resveratrol · NAD · Vitamina C · Biotina',
-  facts:[['900 g','pote'],['15 g','por porción'],['60','porciones'],['S/ 150','precio']],avail:true,
-  small:'La constancia hace la diferencia: los estudios con colágeno hidrolizado reportan mejoras a partir de las 8 a 12 semanas de consumo diario.'},
- {img:'ritual-02-balance.jpg',n:'02 · Con las comidas',name:'Balance',color:'#6F8A4E',tint:'#EAEDE0',
-  desc:'Vinagre de manzana y fibra. Apoya la digestión saludable, la sensación de ligereza y el bienestar diario.',
-  ings:'Vinagre de manzana · Fibra',facts:[['450 g','pote']],avail:false,small:'Pensado para acompañar tus comidas.'},
- {img:'amb-rest-lavanda.jpg',n:'03 · Noche',name:'Rest',color:'#6B5A92',tint:'#ECE7F0',
-  desc:'Cuatro formas de magnesio en un solo ritual. Apoya la relajación muscular, el descanso profundo y el equilibrio diario.',
-  forms:[['Bisglicinato','Relajación y calidad del sueño'],['L-treonato','Función cognitiva y concentración'],['Malato','Energía y menos cansancio'],['Citrato','Función muscular y tránsito intestinal']],
-  facts:[['450 g','pote'],['30','porciones'],['1,5 meses','de ritual'],['S/ 90','precio']],avail:true,
-  small:'Los tiempos en que se notan los beneficios son referenciales y varían según la persona.'}
-];
-const photo=$('rPhoto');
-RITUAL.forEach((r,i)=>{const im=new Image();im.src='img/'+r.img;im.alt='Ritual '+r.name;if(i)im.className='out';photo.appendChild(im);});
-function setStep(i){
-  const r=RITUAL[i],sec=$('ritual');
-  sec.style.setProperty('--tint',r.tint);sec.style.setProperty('--accent',r.color);
-  tileSwap(photo,()=>photo.querySelectorAll('img').forEach((im,k)=>im.classList.toggle('out',k!==i)));
-  $('rBar').style.transform=`translateX(${i*100}%)`;
-  $('rNum').textContent=r.n;$('rName').textContent=r.name;$('rDesc').textContent=r.desc;
-  $('rIngs').innerHTML=r.ings?`<b>Fórmula:</b> ${r.ings}`:'';
-  $('rExtra').innerHTML=r.forms?`<div class="forms">${r.forms.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`:'';
-  $('rFacts').innerHTML=r.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-  $('rCta').innerHTML=r.avail?`<a class="btn" href="#consulta">Pedir Ritual ${r.name}</a>`:`<span class="ph">Disponibilidad a confirmar</span>`;
-  $('rSmall').textContent=r.small;
-  document.querySelectorAll('.steps button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+/* ---------- Ritual: carrusel + recorrido del frasco ---------- */
+const RIT=[{n:'Ritual 01',name:'Skin',color:'#9C4E57',tint:'#F3E6E1'},{n:'Ritual 02',name:'Balance',color:'#6F8A4E',tint:'#EAEDE0'},{n:'Ritual 03',name:'Rest',color:'#6B5A92',tint:'#ECE7F0'}];
+window.HC={main:0};
+let carAct=0;
+function setCar(i){
+  carAct=(i+3)%3;
+  document.querySelectorAll('.car-slot').forEach(b=>b.dataset.pos=(+b.dataset.j-carAct+3)%3);
+  $('carNum').textContent=RIT[carAct].n;$('carName').textContent=RIT[carAct].name;
 }
-document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>setStep(+b.dataset.step)));
-setStep(0);
+$('carPrev').addEventListener('click',()=>setCar(carAct-1));
+$('carNext').addEventListener('click',()=>setCar(carAct+1));
+/* fases del recorrido: concepto + (3 destacados + cierre) por producto */
+const PH=[{b:0,j:0,s:-1}];[0,1,2].forEach(j=>{for(let k=0;k<4;k++)PH.push({b:j+1,j,s:k});});
+const stage=$('hcStage'),blocks=[...stage.querySelectorAll('.st-blk')];
+stage.style.setProperty('--np',PH.length);
+function stageRun(){const hdr=document.querySelector('.top').offsetHeight,r=stage.getBoundingClientRect();return {hdr,r,run:stage.offsetHeight-(innerHeight-hdr)};}
+function goPhase(i){const {hdr,r,run}=stageRun();scrollTo({top:scrollY+r.top-hdr+(i+.45)/PH.length*run,behavior:REDUCE?'auto':'smooth'});}
+function goTo(key){
+  if(key==='caps'||key==='kids'){$(key).scrollIntoView({behavior:REDUCE?'auto':'smooth'});return;}
+  goPhase(1+4*(+key.slice(1)));
+}
+document.querySelectorAll('.car-slot').forEach(b=>b.addEventListener('click',()=>{
+  const j=+b.dataset.j;if(j!==carAct){setCar(j);setTimeout(()=>goTo('p'+j),650);}else goTo('p'+j);
+}));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();closeDrop();goTo(el.dataset.go);}));
+const dropBtn=$('dropBtn'),dropMenu=$('dropMenu');
+function closeDrop(){dropMenu.hidden=true;dropBtn.setAttribute('aria-expanded','false');}
+dropBtn.addEventListener('click',e=>{e.stopPropagation();const o=dropMenu.hidden;dropMenu.hidden=!o;dropBtn.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!e.target.closest('.drop'))closeDrop();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrop();closeComp();}});
+let curPh=-1;
+function updStage(){
+  if(current!=='healthcare')return;
+  const {hdr,r,run}=stageRun();
+  document.documentElement.style.setProperty('--hdr',hdr+'px');
+  const p=Math.min(Math.max((hdr-r.top)/run,0),.9999),i=Math.floor(p*PH.length),ph=PH[i];
+  HC.main=ph.j;HC.p=p;
+  if(i===curPh)return;curPh=i;
+  blocks.forEach((b,k)=>b.classList.toggle('on',k===ph.b));
+  const blk=blocks[ph.b];
+  if(ph.s>=0){blk.classList.toggle('fin',ph.s===3);blk.querySelectorAll('.st-hl li').forEach((li,k)=>li.classList.toggle('on',k===Math.min(ph.s,2)));}
+  stage.style.setProperty('--tint',RIT[ph.j].tint);stage.style.setProperty('--accent',RIT[ph.j].color);stage.dataset.main=ph.j;
+  stage.querySelectorAll('.st-shelf button').forEach((b,k)=>b.setAttribute('aria-current',ph.b>0&&k===ph.j));
+}
+addEventListener('scroll',updStage,{passive:true});addEventListener('resize',updStage);addEventListener('hashchange',()=>{curPh=-1;requestAnimationFrame(updStage);});
+requestAnimationFrame(updStage);
+/* composición completa */
+const comp=$('compModal');let compBack=null;
+function closeComp(){if(comp.hidden)return;comp.hidden=true;if(compBack)compBack.focus();}
+$('compOpen').addEventListener('click',e=>{compBack=e.currentTarget;comp.hidden=false;$('compClose').focus();});
+$('compClose').addEventListener('click',closeComp);
+comp.addEventListener('click',e=>{if(e.target===comp)closeComp();});
 
 /* ---------- Cápsulas ---------- */
 const CAPS=[
@@ -941,4 +1185,91 @@ document.querySelectorAll('.fa-hero [data-mode]').forEach(a=>a.addEventListener(
 $('faForm').addEventListener('submit',e=>{e.preventDefault();
   $('faOk').innerHTML=`<p class="ok">Prototipo: en la web real, esta consulta llegaría a la farmacia y te responderíamos por el contacto que indicaste.</p>`;});
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* frasco 3D: un solo lienzo fijo; cada frasco sigue a su "lugar" en la página (carrusel → colección → recorrido) */
+let started=false;
+async function start(){
+  if(started)return;started=true;
+  const THREE=await import('three');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const cv=document.getElementById('jarCanvas');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const key=new THREE.DirectionalLight(0xfff4ea,1.4);key.position.set(-1.2,1.6,2);scene.add(key);
+  const FOV=20,cam=new THREE.PerspectiveCamera(FOV,1,1,1e5);
+  let W=0,H=0;
+  function size(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;const d=(H/2)/Math.tan(THREE.MathUtils.degToRad(FOV/2));cam.position.set(0,0,d);cam.near=d*.2;cam.far=d*3;cam.updateProjectionMatrix();}
+  size();addEventListener('resize',size);
+  // sombra suave bajo cada frasco
+  const sc=document.createElement('canvas');sc.width=sc.height=128;const g=sc.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(40,25,20,.5)');gr.addColorStop(.55,'rgba(40,25,20,.18)');gr.addColorStop(1,'rgba(40,25,20,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+  const shMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false});
+  // el modelo viaja como glTF (.json + etiqueta .jpg); se rearma como GLB en memoria
+  const gj=await (await fetch('img/ritual-01-skin.json')).json();
+  const raw=atob(gj.buffers[0].uri.split(',')[1]);delete gj.buffers[0].uri;
+  const pad=(n)=>(4-n%4)%4,enc=new TextEncoder().encode(JSON.stringify(gj));
+  const jl=enc.length+pad(enc.length),bl=raw.length+pad(raw.length),glb=new Uint8Array(12+8+jl+8+bl),dv=new DataView(glb.buffer);
+  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,glb.length,true);
+  dv.setUint32(12,jl,true);dv.setUint32(16,0x4E4F534A,true);glb.set(enc,20);glb.fill(32,20+enc.length,20+jl);
+  dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);for(let i=0;i<raw.length;i++)glb[28+jl+i]=raw.charCodeAt(i);
+  const gltf=await new GLTFLoader().parseAsync(glb.buffer,'img/');
+  const JH=.2005,JW=.115,TILT=.16,FRONT=0;
+  const jars=[0,1,2].map(j=>{
+    const grp=new THREE.Group(),spin=new THREE.Group(),m=gltf.scene.clone(true);
+    spin.add(m);grp.add(spin);grp.rotation.x=TILT;
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(.2,.2),shMat);sh.rotation.x=-Math.PI/2;sh.position.y=.0008;grp.add(sh);
+    grp.visible=false;scene.add(grp);
+    return {grp,spin,x:0,y:0,s:0,z:0,init:false};
+  });
+  document.body.classList.add('gl3d');
+  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sm=t=>t*t*(3-2*t);
+  const sticky=document.querySelector('.st-sticky'),top=document.querySelector('.top');
+  function path(j){
+    const st=HC.main===j?document.getElementById('stMain'):document.querySelector(`.st-shelf .jslot[data-j="${j}"]`);
+    return [document.querySelector(`.car-slot[data-j="${j}"]`),document.querySelector(`.ben-jars .jslot[data-j="${j}"]`),st];
+  }
+  function target(j){
+    const els=path(j),R=els.map(e=>e.getBoundingClientRect());
+    if(!R[0].width)return null;
+    const c=R.map(r=>r.top+r.height/2);
+    const rs=sticky.getBoundingClientRect();
+    const rest=[H/2,H/2,top.offsetHeight+(R[2].top-rs.top)+R[2].height/2];
+    let r=R[R.length-1],z=+(els[R.length-1].dataset.z||0);
+    for(let k=0;k<R.length-1;k++){
+      const t=(rest[k+1]-c[k])/(c[k+1]-c[k]||1);
+      if(t<=0){r=R[k];z=+(els[k].dataset.z||0);break;}
+      if(t<1){const e=sm(t),L=(a,b)=>a+(b-a)*e;r={left:L(R[k].left,R[k+1].left),top:L(R[k].top,R[k+1].top),width:L(R[k].width,R[k+1].width),height:L(R[k].height,R[k+1].height)};z=L(+(els[k].dataset.z||0),+(els[k+1].dataset.z||0));break;}
+    }
+    const s=Math.min(r.height/JH,r.width/JW)*.94,jh=JH*s;
+    return {x:r.left+r.width/2,y:r.top+(r.height+jh)/2,s,z};
+  }
+  let last=performance.now();
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(document.body.dataset.house!=='healthcare')return;
+    const k=REDUCE?1:1-Math.exp(-dt*9);
+    jars.forEach((J,j)=>{
+      const T=target(j);
+      if(!T){J.grp.visible=false;J.init=false;return;}
+      if(!J.init){J.x=T.x;J.y=T.y;J.z=T.z;J.s=REDUCE?T.s:0;J.init=true;}
+      J.x+=(T.x-J.x)*k;J.y+=(T.y-J.y)*k;J.s+=(T.s-J.s)*k;J.z+=(T.z-J.z)*k;
+      J.grp.visible=J.s>1;
+      J.grp.position.set(J.x-W/2,-(J.y-H/2),J.z);J.grp.scale.setScalar(J.s);
+      J.spin.rotation.y=FRONT+(REDUCE?0:now*.00022+scrollY*.0032)+j*.9;
+    });
+    renderer.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+}
+function maybe(){if(document.body.dataset.house==='healthcare')start().catch(e=>console.warn('3D no disponible',e));}
+addEventListener('hashchange',maybe);maybe();
 </script>
