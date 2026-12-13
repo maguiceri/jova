@@ -671,7 +671,7 @@ form.fa select:invalid{color:var(--mute)}
               </ol>
             </div>
             <div class="st-b">
-              <div class="facts"><div><b>900 g</b><span>pote</span></div><div><b>15 g</b><span>por porción</span></div><div><b>60</b><span>porciones</span></div><div><b>S/ 150</b><span>precio</span></div></div>
+              <div class="facts"><div><b>900 g</b><span>pote</span></div><div><b>15 g</b><span>por porción</span></div><div><b>60</b><span>porciones</span></div><div><b>S/ 180</b><span>precio</span></div></div>
               <div class="r-cta"><a class="btn" href="https://wa.me/51955041944?text=Hola%20JOVAN%2C%20quiero%20pedir%20Ritual%20Skin." target="_blank" rel="noopener">Pedir Ritual Skin</a></div>
               <p class="r-small">La constancia hace la diferencia: los estudios con colágeno hidrolizado reportan mejoras a partir de las 8 a 12 semanas de consumo diario.</p>
               <button class="link st-comp" id="compOpen" aria-haspopup="dialog">Ver composición completa <i>+</i></button>
@@ -693,8 +693,8 @@ form.fa select:invalid{color:var(--mute)}
               </ol>
             </div>
             <div class="st-b">
-              <div class="facts"><div><b>450 g</b><span>pote</span></div></div>
-              <div class="r-cta"><span class="ph">Precio y disponibilidad a confirmar</span></div>
+              <div class="facts"><div><b>450 g</b><span>pote</span></div><div><b>S/ 100</b><span>precio</span></div></div>
+              <div class="r-cta"><a class="btn" href="https://wa.me/51955041944?text=Hola%20JOVAN%2C%20quiero%20pedir%20Ritual%20Balance." target="_blank" rel="noopener">Pedir Ritual Balance</a></div>
               <p class="r-small">Pensado para acompañar tus comidas.</p>
             </div>
           </div>
@@ -714,7 +714,7 @@ form.fa select:invalid{color:var(--mute)}
               </ol>
             </div>
             <div class="st-b">
-              <div class="facts"><div><b>450 g</b><span>pote</span></div><div><b>30</b><span>porciones</span></div><div><b>1,5 meses</b><span>de ritual</span></div><div><b>S/ 90</b><span>precio</span></div></div>
+              <div class="facts"><div><b>450 g</b><span>pote</span></div><div><b>30</b><span>porciones</span></div><div><b>1,5 meses</b><span>de ritual</span></div><div><b>S/ 100</b><span>precio</span></div></div>
               <div class="r-cta"><a class="btn" href="https://wa.me/51955041944?text=Hola%20JOVAN%2C%20quiero%20pedir%20Ritual%20Rest." target="_blank" rel="noopener">Pedir Ritual Rest</a></div>
               <p class="r-small">Los tiempos en que se notan los beneficios son referenciales y varían según la persona.</p>
             </div>
@@ -1330,18 +1330,34 @@ async function start(){
   const sc=document.createElement('canvas');sc.width=sc.height=128;const g=sc.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
   gr.addColorStop(0,'rgba(40,25,20,.5)');gr.addColorStop(.55,'rgba(40,25,20,.18)');gr.addColorStop(1,'rgba(40,25,20,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
   const shMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false});
-  // el modelo viaja como glTF (.json + etiqueta .jpg); se rearma como GLB en memoria
-  const gj=await (await fetch('img/ritual-01-skin.json')).json();
-  const raw=atob(gj.buffers[0].uri.split(',')[1]);delete gj.buffers[0].uri;
-  const pad=(n)=>(4-n%4)%4,enc=new TextEncoder().encode(JSON.stringify(gj));
-  const jl=enc.length+pad(enc.length),bl=raw.length+pad(raw.length),glb=new Uint8Array(12+8+jl+8+bl),dv=new DataView(glb.buffer);
-  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,glb.length,true);
-  dv.setUint32(12,jl,true);dv.setUint32(16,0x4E4F534A,true);glb.set(enc,20);glb.fill(32,20+enc.length,20+jl);
-  dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);for(let i=0;i<raw.length;i++)glb[28+jl+i]=raw.charCodeAt(i);
-  const gltf=await new GLTFLoader().parseAsync(glb.buffer,'img/');
-  const JH=.2005,JW=.115,TILT=.16,FRONT=0;
+  // Cada modelo viaja como glTF (.json + etiqueta .jpg) y se rearma como GLB en memoria.
+  // Abierta directo desde el archivo (file://), el navegador bloquea fetch: se usa img/<modelo>.js
+  // Balance todavía usa el frasco de Skin hasta tener su modelo.
+  const MODELS=['ritual-01-skin','ritual-01-skin','ritual-03-rest'];
+  const b64=t=>{const r=atob(t),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;};
+  const FILE=location.protocol==='file:';
+  async function loadModel(name){
+    let gj,label=null;
+    if(FILE){
+      if(!(window.JOVAN_JARS&&JOVAN_JARS[name]))await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=`img/${name}.js`;sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc);});
+      gj=JSON.parse(JSON.stringify(JOVAN_JARS[name].gltf));label=b64(JOVAN_JARS[name].label);
+    }else gj=await (await fetch(`img/${name}.json`)).json();
+    let bin=b64(gj.buffers[0].uri.split(',')[1]);delete gj.buffers[0].uri;
+    if(label){const off=Math.ceil(bin.length/4)*4,nb=new Uint8Array(off+label.length);nb.set(bin);nb.set(label,off);bin=nb;
+      gj.bufferViews.push({buffer:0,byteOffset:off,byteLength:label.length});gj.images[0]={bufferView:gj.bufferViews.length-1,mimeType:'image/jpeg'};}
+    gj.buffers[0].byteLength=bin.length;
+    const pad=(n)=>(4-n%4)%4,enc=new TextEncoder().encode(JSON.stringify(gj));
+    const jl=enc.length+pad(enc.length),bl=bin.length+pad(bin.length),glb=new Uint8Array(12+8+jl+8+bl),dv=new DataView(glb.buffer);
+    dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,glb.length,true);
+    dv.setUint32(12,jl,true);dv.setUint32(16,0x4E4F534A,true);glb.set(enc,20);glb.fill(32,20+enc.length,20+jl);
+    dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);glb.set(bin,28+jl);
+    return (await new GLTFLoader().parseAsync(glb.buffer,'img/')).scene;
+  }
+  const cache={};
+  const scenes=await Promise.all(MODELS.map(n=>cache[n]||(cache[n]=loadModel(n))));
+  const JH=.2005,JW=.115,TILT=.16,FRONT=0; // medidas del pote de Skin: referencia común de tamaño
   const jars=[0,1,2].map(j=>{
-    const grp=new THREE.Group(),spin=new THREE.Group(),m=gltf.scene.clone(true);
+    const grp=new THREE.Group(),spin=new THREE.Group(),m=scenes[j].clone(true);
     spin.add(m);grp.add(spin);grp.rotation.x=TILT;
     const sh=new THREE.Mesh(new THREE.PlaneGeometry(.2,.2),shMat);sh.rotation.x=-Math.PI/2;sh.position.y=.0008;grp.add(sh);
     grp.visible=false;scene.add(grp);
