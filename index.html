@@ -53,7 +53,7 @@ a:hover .pic img{transform:scale(1.035)}
 @keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- cabecera ---------- */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:90;background:var(--linen);transform:translateZ(0);isolation:isolate;box-shadow:0 1px 0 var(--frame,var(--fa)),0 5px 0 -3px var(--linen),0 5px 0 -2px color-mix(in srgb,var(--frame,var(--fa)) 55%,transparent),0 14px 30px -22px rgba(20,24,40,.6)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:90;background:var(--linen);transform:translateZ(0);isolation:isolate;box-shadow:0 1px 0 var(--frame,var(--fa)),0 5px 0 -3px var(--linen),0 5px 0 -2px var(--frame-s,rgba(31,50,84,.55)),0 14px 30px -22px rgba(20,24,40,.6)}
 .top .wrap{display:flex;align-items:center;gap:2rem;min-height:76px}
 .mark{text-decoration:none;line-height:1}
 .mark b{display:block}.mark b img{height:50px;width:auto;border-radius:2px;box-shadow:0 6px 14px -8px rgba(31,50,84,.45)}
@@ -331,8 +331,8 @@ footer a{display:block;text-decoration:none;font-size:.94rem;padding:.15rem 0;op
    Los azulejos de cada espacio son la pared; cada bloque de contenido es una placa marfil
    con el doble filete del centro de la placa de la farmacia. */
 body{background-color:#E9E2D6;background-image:var(--wall,url(img/azulejo.jpg));background-size:var(--wt,128px) var(--wt,128px);background-attachment:fixed;--frame:var(--fa)}
-body[data-house="healthcare"]{--wall:url(img/tile-hc.jpg);--frame:var(--hc)}
-body[data-house="skincare"]{--wall:url(img/tile-sk.jpg);--frame:var(--sk)}
+body[data-house="healthcare"]{--wall:url(img/tile-hc.jpg);--frame:var(--hc);--frame-s:rgba(156,78,87,.55)}
+body[data-house="skincare"]{--wall:url(img/tile-sk.jpg);--frame:var(--sk);--frame-s:rgba(94,127,120,.55)}
 @media (max-width:720px){body{--wt:88px;background-attachment:scroll}}
 main{padding-top:clamp(14px,3vw,40px)}
 body[data-house="inicio"] main{padding-top:0}
@@ -355,7 +355,7 @@ body[data-house="healthcare"] #jarCanvas{display:block}
 body.gl3d .jslot img,html.gl-wait .jslot img{opacity:0}
 .hc-car{display:grid;justify-items:center}
 .car-stage{position:relative;width:min(100%,62vh,560px);aspect-ratio:1}
-.car-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hc) 16%,transparent),transparent)}
+.car-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(156,78,87,.16),transparent)}
 .car-slot{position:absolute;left:50%;bottom:9%;width:42%;aspect-ratio:.6;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),bottom .9s cubic-bezier(.2,.8,.2,1)}
 .car-slot[data-pos="1"]{left:83%;width:26%;bottom:21%}
 .car-slot[data-pos="2"]{left:17%;width:26%;bottom:21%}
@@ -379,7 +379,7 @@ body.gl3d .jslot img,html.gl-wait .jslot img{opacity:0}
 .drop-menu a{display:block;padding:.75rem 1.2rem;font-family:var(--f-mark);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .drop-menu a:hover,.drop-menu a:focus-visible{background:var(--hc-tint);color:var(--hc)}
 .ben-jars{position:relative;aspect-ratio:1.2}
-.ben-jars::before{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:20%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hc) 14%,transparent),transparent)}
+.ben-jars::before{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(156,78,87,.14),transparent)}
 .ben-jars .jslot{position:absolute;bottom:12%;width:28%;aspect-ratio:.6}
 .ben-jars .jslot[data-j="1"]{left:6%}
 .ben-jars .jslot[data-j="0"]{left:33%;width:34%;bottom:6%}
@@ -403,7 +403,7 @@ body.gl3d .jslot img,html.gl-wait .jslot img{opacity:0}
 .st-b{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s,transform .5s,visibility 0s .5s}
 .st-blk.fin .st-a{opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .5s,transform .5s,visibility 0s .5s}
 .st-blk.fin .st-b{opacity:1;visibility:visible;transform:none;transition:opacity .6s .15s,transform .6s .15s}
-.st-hl{list-style:none;padding:1.2rem 0 0;margin:1.3rem 0 0;display:grid;border-top:1px solid color-mix(in srgb,var(--accent) 35%,transparent);counter-reset:h}
+.st-hl{list-style:none;padding:1.2rem 0 0;margin:1.3rem 0 0;display:grid;border-top:1px solid rgba(156,78,87,.35);counter-reset:h}
 .st-hl li{grid-area:1/1;opacity:0;transform:translateX(18px);transition:opacity .5s,transform .5s;display:grid;gap:.15rem;padding-left:3.2rem;position:relative;counter-increment:h}
 .st-hl li::before{content:counter(h,decimal-leading-zero) " / 03";position:absolute;left:0;top:.45em;font-family:var(--f-mark);font-size:.62rem;letter-spacing:.1em;color:var(--mute);width:2.8rem}
 .st-hl li.on{opacity:1;transform:none;transition:opacity .6s .1s,transform .6s .1s}
@@ -425,7 +425,7 @@ body.gl3d .hc-stage .st-main img{opacity:0}
 .st-shelf button[aria-current="true"] small{border-bottom:1px solid currentColor}
 .caps-en{margin:.6rem 0 0;font-family:var(--f-serif);font-style:italic;font-size:1.25rem;color:var(--hc)}
 .modal{position:fixed;inset:0;z-index:120;background:rgba(30,24,20,.45);display:grid;place-items:center;padding:16px}
-.modal-box{position:relative;background:var(--linen);width:min(560px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;padding:2rem clamp(1.2rem,4vw,2.4rem);border-radius:3px;box-shadow:0 0 0 1px var(--hc),0 0 0 7px var(--linen),0 0 0 8px color-mix(in srgb,var(--hc) 55%,transparent),0 40px 60px -30px rgba(0,0,0,.5)}
+.modal-box{position:relative;background:var(--linen);width:min(560px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;padding:2rem clamp(1.2rem,4vw,2.4rem);border-radius:3px;box-shadow:0 0 0 1px var(--hc),0 0 0 7px var(--linen),0 0 0 8px rgba(156,78,87,.55),0 40px 60px -30px rgba(0,0,0,.5)}
 .modal-box h3{font-size:1.6rem;margin-top:.3rem}
 .modal-note{margin:.5rem 0 1rem;color:var(--mute);font-size:.98rem}
 .modal-scroll{overflow:auto;border-top:1px solid var(--line)}
@@ -463,7 +463,7 @@ body.gl3d .hc-stage .st-main img:nth-child(n),html.gl-wait .hc-stage .st-main im
 
 /* Test Jovan Skincare */
 .sk-made{margin:1rem 0 1.6rem;font-size:1.02rem;max-width:44ch}
-.test{max-width:820px;margin:0 auto;background:var(--linen);padding:clamp(1.6rem,4vw,3rem);border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--sk) 30%,transparent)}
+.test{max-width:820px;margin:0 auto;background:var(--linen);padding:clamp(1.6rem,4vw,3rem);border-radius:2px;box-shadow:0 0 0 1px rgba(94,127,120,.3)}
 .t-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .t-count{font-family:var(--f-serif);font-style:italic;color:var(--sk);font-size:1.05rem}
 .t-bar{height:2px;background:var(--line);margin:.9rem 0 2rem}
@@ -515,7 +515,7 @@ form.fa select:invalid{color:var(--mute)}
 .kids .pic{position:relative;max-width:min(100%,480px,62vh)}
 .kf{position:absolute;inset:0;opacity:0;transform:translateY(22%) scale(.9);transition:opacity .55s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .kf.on{opacity:1;transform:none;transition-delay:.12s}
-.show{background:color-mix(in srgb,var(--c) 17%,var(--linen));transition:background .9s ease}
+.show{background:var(--cs,var(--linen));transition:background .9s ease}
 .show .fijo{display:grid;grid-template-columns:1fr auto;gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(1.8rem,5vh,3.4rem)}
 .nicho.alto{height:min(100%,700px);min-height:0;aspect-ratio:7/9;background-size:calc(200%/7) auto}
 .nicho.alto .pic{inset:calc(100%/9) calc(100%/7)}
@@ -523,7 +523,7 @@ form.fa select:invalid{color:var(--mute)}
 .sh-f.antes{transform:translateX(-101%)}
 .sh-f.on{transform:none}
 .sh-txt{display:grid;gap:clamp(1.4rem,4.5vh,3rem);min-width:0}
-.sh-head{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;justify-content:space-between;padding-bottom:.9rem;border-bottom:1px solid color-mix(in srgb,var(--c) 60%,var(--line))}
+.sh-head{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;justify-content:space-between;padding-bottom:.9rem;border-bottom:1px solid var(--cl,var(--line))}
 .sh-head h2{font-size:clamp(1.15rem,1.9vw,1.5rem)}
 .sh-head span{font-family:var(--f-mark);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .sh-pasos{display:grid;align-items:center}
@@ -537,7 +537,7 @@ form.fa select:invalid{color:var(--mute)}
 .sh-prod ul{list-style:none;margin:.3rem 0 0;padding:0;color:var(--mute);line-height:1.5}
 .sh-tabs{display:flex;gap:.5rem}
 .sh-tabs button{flex:1;min-width:0;min-height:44px;padding:.5rem 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--mute);font-family:var(--f-mark);font-size:.66rem;letter-spacing:.06em}
-.sh-tabs i{display:block;height:2px;margin-bottom:.55rem;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background .4s}
+.sh-tabs i{display:block;height:2px;margin-bottom:.55rem;background:rgba(47,41,37,.18);transition:background .4s}
 .sh-tabs button[aria-current="true"]{color:var(--ink)}
 .sh-tabs button[aria-current="true"] i{background:var(--sk)}
 @media (max-width:820px){
@@ -1271,6 +1271,8 @@ const SERUMS=[
  {tab:'Niacinamida',t:'Brillo, poros e imperfecciones',l:['Niacinamida','Zinc PCA','Extracto de té verde'],p:'Sérum Niacinamida',c:'#A9C08A',img:'serum-niacinamida-entero'},
  {tab:'Barrera',t:'Piel sensible o irritada',l:['Ceramidas','Pantenol','Ácido hialurónico','Centella asiática'],p:'Sérum Barrera reparadora',c:'#8FA8D9',img:'serum-barrera-entero'},
  {tab:'Tranexámico',t:'Manchas y tono desigual',l:['Ácido tranexámico','Niacinamida','Alfa arbutina'],p:'Sérum Ácido tranexámico',c:'#F0A9A4',img:'serum-tranexamico-entero'}];
+/* mezcla de dos colores hecha acá: Safari anterior a 16.2 no tiene color-mix */
+const mezcla=(a,b,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*p+parseInt(b.substr(i,2),16)*(1-p)).toString(16).padStart(2,'0')).join('');
 function vitrina(el,titulo,nota,L){
   el.style.setProperty('--n',L.length);
   el.innerHTML=`<div class="fijo"><div class="sh-txt"><div class="sh-head"><h2>${titulo}</h2><span>${nota}</span></div>
@@ -1279,7 +1281,7 @@ function vitrina(el,titulo,nota,L){
    <div class="nicho alto"><div class="pic">${L.map(x=>`<div class="sh-f"><img src="img/${x.img}.jpg" alt="${x.p}"></div>`).join('')}</div></div></div>`;
   const P=[...el.querySelectorAll('.sh-paso')],F=[...el.querySelectorAll('.sh-f')],B=[...el.querySelectorAll('.sh-tabs button')];
   const ir=recorrido(el,L.length,i=>{
-    el.style.setProperty('--c',L[i].c);
+    const c=L[i].c;el.style.setProperty('--c',c);el.style.setProperty('--cs',mezcla(c,'#F7F3EE',.17));el.style.setProperty('--cl',mezcla(c,'#D9CFC3',.6));
     P.forEach((x,k)=>x.classList.toggle('on',k===i));
     F.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('antes',k<i);});
     B.forEach((x,k)=>x.setAttribute('aria-current',k===i));
@@ -1420,15 +1422,16 @@ $('faForm').addEventListener('submit',e=>{e.preventDefault();
   $('faOk').innerHTML=`<p class="ok">Prototipo: en la web real, esta consulta llegaría a la farmacia y te responderíamos por el contacto que indicaste.</p>`;});
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 /* frasco 3D: un solo lienzo fijo; cada frasco sigue a su "lugar" en la página (carrusel → colección → recorrido) */
+// direcciones completas, sin importmap: Safari anterior a 16.4 no lo entiende
+const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/';
 let started=false;
 async function start(){
   if(started)return;started=true;
-  const THREE=await import('three');
-  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const THREE=await import(CDN+'+esm');
+  const {GLTFLoader}=await import(CDN+'examples/jsm/loaders/GLTFLoader.js/+esm');
+  const {RoomEnvironment}=await import(CDN+'examples/jsm/environments/RoomEnvironment.js/+esm');
   const cv=document.getElementById('jarCanvas');
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
