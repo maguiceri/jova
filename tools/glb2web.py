@@ -1,6 +1,6 @@
 """Convierte un .glb en los archivos que usa la web:
   <nombre>.json        glTF con la geometría (la web publicada no acepta .glb)
-  <nombre>-label.jpg   la etiqueta, más liviana
+  <nombre>-label.webp   la etiqueta, más liviana
   <nombre>.js          lo mismo, para abrir la página directo desde el archivo (file://)
 Uso: python3 tools/glb2web.py img/ritual-03-rest.glb
 """
@@ -23,7 +23,7 @@ png = bin_[pv.get('byteOffset', 0):pv.get('byteOffset', 0) + pv['byteLength']]
 im = Image.open(io.BytesIO(png)).convert('RGB')
 if im.width > 2048:
     im = im.resize((2048, round(im.height * 2048 / im.width)), Image.LANCZOS)
-im.save(base + '-label.jpg', 'JPEG', quality=88, optimize=True)
+im.save(base + '-label.webp', 'WEBP', quality=86, method=6)
 new = bytearray(); remap = {}; views = []
 for i, v in enumerate(j['bufferViews']):
     if i == ibv:
@@ -37,11 +37,11 @@ j['bufferViews'] = views
 for a in j.get('accessors', []):
     if 'bufferView' in a:
         a['bufferView'] = remap[a['bufferView']]
-img.pop('bufferView'); img.pop('mimeType', None); img['uri'] = name + '-label.jpg'
+img.pop('bufferView'); img.pop('mimeType', None); img['uri'] = name + '-label.webp'
 j['buffers'] = [{'byteLength': len(new), 'uri': 'data:application/octet-stream;base64,' + base64.b64encode(bytes(new)).decode()}]
 json.dump(j, open(base + '.json', 'w'), separators=(',', ':'))
-lab = base64.b64encode(open(base + '-label.jpg', 'rb').read()).decode()
+lab = base64.b64encode(open(base + '-label.webp', 'rb').read()).decode()
 open(base + '.js', 'w').write('/* Modelo 3D ' + name + ' para abrir la página directo desde el archivo (file://) */\n'
     'window.JOVAN_JARS=window.JOVAN_JARS||{};window.JOVAN_JARS[' + json.dumps(name) + ']='
     + json.dumps({'gltf': j, 'label': lab}, separators=(',', ':')) + ';\n')
-print('ok', name, os.path.getsize(base + '.json'), os.path.getsize(base + '-label.jpg'), os.path.getsize(base + '.js'))
+print('ok', name, os.path.getsize(base + '.json'), os.path.getsize(base + '-label.webp'), os.path.getsize(base + '.js'))

@@ -1,9 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
-<title>JOVAN · Propuesta web</title>
+<title>JOVAN · Farmacia especializada, Healthcare y Skincare</title>
+<meta name="description" content="JOVAN une farmacia especializada en preparados magistrales, suplementos Ritual y cuidado facial con fórmulas que se adaptan a ti.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="JOVAN">
+<meta property="og:title" content="JOVAN · Farmacia especializada, Healthcare y Skincare">
+<meta property="og:description" content="Preparados magistrales, suplementos Ritual y cuidado facial con fórmulas que se adaptan a ti.">
+<!-- al publicar: anteponer el dominio (https://…/img/placa.jpg); WhatsApp no acepta direcciones relativas -->
+<meta property="og:image" content="img/placa.jpg">
+<meta property="og:image:width" content="1300"><meta property="og:image:height" content="804">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EE">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <script>/* si el navegador puede mostrar 3D, se esconden las fotos de respaldo mientras carga */
 try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))document.documentElement.classList.add('gl-wait');}catch(e){}</script>
@@ -87,11 +104,13 @@ nav.main a:hover,nav.main a[aria-current="page"]{border-color:currentColor}
 .hero .pic img{object-position:50% 60%}
 .hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem)}
 /* Apertura: la placa ocupa toda la pantalla, rodeada por más azulejos iguales. Al deslizar, los azulejos se desprenden y tres de ellos se convierten en las puertas de cada espacio. */
-.ap{height:300vh;position:relative}
+.ap{height:300vh;position:relative;margin-top:var(--ap-top,0)}
+html[data-ini]:not([data-ini="inicio"]) [data-view="inicio"]{display:none}
+html[data-ini] main{min-height:100vh}
 .ap-stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;z-index:0;background:var(--stone);perspective:1400px}
 .ap-tile{position:absolute;left:0;top:0;background-repeat:no-repeat;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(31,50,84,.08),0 18px 30px -20px rgba(20,24,40,.6)}
-.ap-tile.w{background-image:url(img/azulejo.jpg);background-size:200% 200%}
-.ap-tile.p,.ap-panel,.ap-card .front{background-image:url(img/placa.jpg)}
+.ap-tile.w{background-image:url(img/azulejo.webp);background-size:200% 200%}
+.ap-tile.p,.ap-panel,.ap-card .front{background-image:url(img/placa.webp)}
 #apTiles{position:absolute;inset:0;perspective:1400px}
 .ap-panel{position:absolute;left:0;top:0;z-index:2;will-change:transform,opacity,filter}
 .ap-hint{font-family:var(--f-mark);position:absolute;left:50%;bottom:clamp(1rem,3.5vh,2rem);transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);background:var(--linen);padding:.75rem 1.3rem;border-radius:99px;box-shadow:0 12px 26px -14px rgba(31,50,84,.55);opacity:0;animation:fadein 1s 2.4s ease forwards;z-index:6;white-space:nowrap}
@@ -204,7 +223,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{border-color:currentColor}
 
 /* ---------- SKINCARE ---------- */
 [data-view="skincare"]{--accent:var(--sk)}
-.nicho{position:relative;aspect-ratio:9/7;background:url(img/marco-sk.jpg) 0 0/calc(200%/9) auto;border-radius:4px;box-shadow:0 26px 44px -28px rgba(30,50,45,.6),0 0 0 1px rgba(40,60,55,.18)} /* 9x7 azulejos enteros */
+.nicho{position:relative;aspect-ratio:9/7;background:url(img/marco-sk.webp) 0 0/calc(200%/9) auto;border-radius:4px;box-shadow:0 26px 44px -28px rgba(30,50,45,.6),0 0 0 1px rgba(40,60,55,.18)} /* 9x7 azulejos enteros */
 .nicho .pic{position:absolute;inset:calc(100%/7) calc(100%/9);border-radius:1px;box-shadow:0 0 0 2px var(--linen),0 0 0 3px rgba(40,60,55,.35)}
 .nicho .pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 12px 20px -8px rgba(45,35,28,.5),inset 10px 0 16px -10px rgba(45,35,28,.4),inset 0 0 0 1px rgba(45,35,28,.14)}
 .finder{background:var(--sk-tint)}
@@ -324,15 +343,15 @@ footer a{display:block;text-decoration:none;font-size:.94rem;padding:.15rem 0;op
 .cenefa.on.done i:hover{transform:translate3d(0,-8px,60px) rotateX(18deg);box-shadow:0 14px 20px -10px rgba(20,24,40,.5)}
 .has-tg{position:relative}
 .placa-wrap{position:relative;max-width:min(620px,100%);margin:0 auto;line-height:0}
-.placa-wrap .placa{max-width:100%}
+.placa-wrap .placa{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.cenefa i{transform:none!important;opacity:1!important}}
 
 /* ---------- pared de azulejos de fondo ----------
    Los azulejos de cada espacio son la pared; cada bloque de contenido es una placa marfil
    con el doble filete del centro de la placa de la farmacia. */
-body{background-color:#E9E2D6;background-image:var(--wall,url(img/azulejo.jpg));background-size:var(--wt,128px) var(--wt,128px);background-attachment:fixed;--frame:var(--fa)}
-body[data-house="healthcare"]{--wall:url(img/tile-hc.jpg);--frame:var(--hc);--frame-s:rgba(156,78,87,.55)}
-body[data-house="skincare"]{--wall:url(img/tile-sk.jpg);--frame:var(--sk);--frame-s:rgba(94,127,120,.55)}
+body{background-color:#E9E2D6;background-image:var(--wall,url(img/azulejo.webp));background-size:var(--wt,128px) var(--wt,128px);background-attachment:fixed;--frame:var(--fa)}
+body[data-house="healthcare"]{--wall:url(img/tile-hc.webp);--frame:var(--hc);--frame-s:rgba(156,78,87,.55)}
+body[data-house="skincare"]{--wall:url(img/tile-sk.webp);--frame:var(--sk);--frame-s:rgba(94,127,120,.55)}
 @media (max-width:720px){body{--wt:88px;background-attachment:scroll}}
 main{padding-top:clamp(14px,3vw,40px)}
 body[data-house="inicio"] main{padding-top:0}
@@ -352,7 +371,7 @@ body[data-house="inicio"] main{padding-top:0}
 body[data-house="healthcare"] #jarCanvas{display:block}
 .jslot{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jslot img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
-body.gl3d .jslot img,html.gl-wait .jslot img{opacity:0}
+body.gl3d .jslot img,html.gl-wait .jslot img{display:none}
 .hc-car{display:grid;justify-items:center}
 .car-stage{position:relative;width:min(100%,62vh,560px);aspect-ratio:1}
 .car-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(156,78,87,.16),transparent)}
@@ -385,7 +404,7 @@ body.gl3d .jslot img,html.gl-wait .jslot img{opacity:0}
 .ben-jars .jslot[data-j="0"]{left:33%;width:34%;bottom:6%}
 .ben-jars .jslot[data-j="2"]{left:66%}
 .hc-stage{--np:13;height:calc(var(--np) * 60vh + 100vh);background:var(--tint,var(--hc-tint));transition:background .9s ease}
-.st-sticky{position:sticky;top:var(--hdr,76px);height:calc(100vh - var(--hdr,76px));display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(1.6rem,4vh,3rem)}
+.st-sticky{position:sticky;top:var(--hdr,76px);height:calc(100vh - var(--hdr,76px));height:calc(100svh - var(--hdr,76px));display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(1.6rem,4vh,3rem)}
 .st-text{display:grid;align-items:center}
 .st-blk{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s,transform .6s,visibility 0s .6s}
 .st-blk.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .1s,transform .7s .1s}
@@ -454,11 +473,29 @@ body.gl3d .hc-stage .st-main img:nth-child(n),html.gl-wait .hc-stage .st-main im
   .st-hl{margin-top:.8rem;padding-top:.8rem}
   .st-hl b{font-size:1.1rem}
   .st-hl span{font-size:.95rem}
-  .st-b .facts{gap:.9rem 1.8rem;margin-top:1rem;padding-top:1rem}
+  .st-b .facts{gap:.7rem 1.8rem;margin-top:.6rem;padding-top:.8rem}
+  .st-b .r-cta{margin-top:.9rem}.st-comp{margin-top:.6rem}
   .st-b .facts b{font-size:1.4rem}
-  .st-b .r-small{font-size:.95rem;margin-top:1rem}
+  .st-b .r-small{font-size:.95rem;margin-top:.7rem}
   .st-num{font-size:1.1rem}
 }
+/* celulares bajos: frasco más chico y texto compacto, para que nada quede cortado */
+@media (max-width:820px) and (max-height:780px){
+  .st-sticky{grid-template-rows:25% 1fr;gap:.3rem;padding-block:.7rem .5rem}
+  .st-main{height:80%;align-self:end}
+  .st-shelf{gap:.15rem}.st-shelf .jslot{width:17px}.st-shelf button{padding:.1rem}
+  .st-num{font-size:1rem;line-height:1.2}
+  .st-name{font-size:1.7rem}
+  .st-tag{font-size:1rem;line-height:1.25;margin-top:.25rem}
+  .st-desc{font-size:.88rem;line-height:1.34;margin-top:.35rem}
+  .st-hl{margin-top:.5rem;padding-top:.5rem}
+  .st-hl b{font-size:1rem}.st-hl span{font-size:.88rem;line-height:1.3}
+  .st-scroll{margin-top:.8rem}
+  .st-b .facts{margin-top:.6rem;padding-top:.6rem;gap:.5rem 1.4rem}.st-b .facts b{font-size:1.2rem}
+  .st-b .r-cta{margin-top:.7rem}.st-b .r-small{font-size:.88rem;line-height:1.35;margin-top:.6rem}.st-comp{margin-top:.5rem;white-space:nowrap;letter-spacing:.08em;font-size:.72rem}
+}
+@media (max-width:820px) and (max-height:700px){.st-sticky{grid-template-rows:20% 1fr}.st-shelf small{display:none}.st-a .st-desc,.st-blk>.st-desc{font-size:.84rem}.st-comp{margin-top:.15rem}}
+@media (max-width:820px) and (max-height:600px){.st-tag{display:none}.st-b .facts{margin-top:.3rem;padding-top:.3rem;gap:.3rem 1.2rem}.st-b .r-cta,.st-b .r-small{margin-top:.4rem}}
 
 
 /* Test Jovan Skincare */
@@ -580,10 +617,12 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
 .rv.in:hover img,a:hover .rv.in img{transform:scale(1.05);transition-delay:0s;transition-duration:1.2s}
 @media (prefers-reduced-motion:reduce){.rv,.rv img{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#inicio" aria-label="JOVAN, inicio"><b><img src="img/placa.jpg" alt="JOVAN Farmacia Especializada" width="81" height="50"></b><small id="houseName"></small></a>
+    <a class="mark" href="#inicio" aria-label="JOVAN, inicio"><b><img src="img/placa-mini.webp" alt="JOVAN Farmacia Especializada" width="81" height="50"></b><small id="houseName"></small></a>
     <nav class="main" aria-label="Secciones">
       <a href="#healthcare" data-r="healthcare">Healthcare</a>
       <a href="#skincare" data-r="skincare">Skincare</a>
@@ -593,6 +632,12 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
     <a class="btn" href="#consulta">Consultar</a>
   </div>
 </header>
+<script>/* antes de dibujar: sección pedida, altura del menú y placa, para que nada se mueva al cargar */
+(function(){var h=location.hash.slice(1)||'inicio';h={consulta:'farmacia','ritual-kids':'healthcare'}[h]||h;
+if(['inicio','healthcare','skincare','farmacia','sobre-mi'].indexOf(h)<0)h='inicio';
+var d=document.documentElement;d.setAttribute('data-ini',h);document.body.dataset.house=h;
+d.style.setProperty('--ap-top',-document.querySelector('.top').offsetHeight+'px');
+if(h==='inicio'||h==='farmacia'){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/placa.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l);}})()</script>
 
 <main>
 <!-- ================= INICIO ================= -->
@@ -608,7 +653,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
       </div>
       <a class="ap-card" href="#healthcare" style="--c:var(--hc)">
         <div class="front"></div>
-        <div class="back" style="--tile:url(img/tile-hc.jpg)"><div class="core">
+        <div class="back" style="--tile:url(img/tile-hc.webp)"><div class="core">
           <span class="k">JOVAN</span>
           <h3>Healthcare</h3>
           <span class="tag">Suplementos</span>
@@ -619,7 +664,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
       </a>
       <a class="ap-card" href="#skincare" style="--c:var(--sk)">
         <div class="front"></div>
-        <div class="back" style="--tile:url(img/tile-sk.jpg)"><div class="core">
+        <div class="back" style="--tile:url(img/tile-sk.webp)"><div class="core">
           <span class="k">JOVAN</span>
           <h3>Skincare</h3>
           <span class="tag">Cuidado facial</span>
@@ -630,7 +675,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
       </a>
       <a class="ap-card" href="#farmacia" style="--c:var(--fa)">
         <div class="front"></div>
-        <div class="back" style="--tile:url(img/azulejo.jpg)"><div class="core">
+        <div class="back" style="--tile:url(img/azulejo.webp)"><div class="core">
           <span class="k">JOVAN</span>
           <h3>Farmacia</h3>
           <span class="tag">Especializada</span>
@@ -670,9 +715,9 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
       </div>
       <div class="hc-car" aria-label="Los tres potes del Ritual">
         <div class="car-stage">
-          <button class="jslot car-slot" data-j="0" data-pos="0" aria-label="Conocer Ritual 01 Skin"><img src="img/ritual-01-skin.jpg" alt=""></button>
-          <button class="jslot car-slot" data-j="1" data-pos="1" aria-label="Conocer Ritual 02 Balance"><img src="img/ritual-02-balance.jpg" alt=""></button>
-          <button class="jslot car-slot" data-j="2" data-pos="2" aria-label="Conocer Ritual 03 Rest"><img src="img/ritual-03-rest.jpg" alt=""></button>
+          <button class="jslot car-slot" data-j="0" data-pos="0" aria-label="Conocer Ritual 01 Skin"><img loading="lazy" src="img/ritual-01-skin.webp" alt=""></button>
+          <button class="jslot car-slot" data-j="1" data-pos="1" aria-label="Conocer Ritual 02 Balance"><img loading="lazy" src="img/ritual-02-balance.webp" alt=""></button>
+          <button class="jslot car-slot" data-j="2" data-pos="2" aria-label="Conocer Ritual 03 Rest"><img loading="lazy" src="img/ritual-03-rest.webp" alt=""></button>
         </div>
         <div class="car-ui">
           <button class="car-arr" id="carPrev" aria-label="Producto anterior">‹</button>
@@ -706,9 +751,9 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
         </div>
       </div>
       <div class="ben-jars">
-        <button class="jslot" data-j="1" data-go="p1" aria-label="Conocer Ritual 02 Balance"><img src="img/ritual-02-balance.jpg" alt=""></button>
-        <button class="jslot" data-j="0" data-go="p0" data-z="60" aria-label="Conocer Ritual 01 Skin"><img src="img/ritual-01-skin.jpg" alt=""></button>
-        <button class="jslot" data-j="2" data-go="p2" aria-label="Conocer Ritual 03 Rest"><img src="img/ritual-03-rest.jpg" alt=""></button>
+        <button class="jslot" data-j="1" data-go="p1" aria-label="Conocer Ritual 02 Balance"><img loading="lazy" src="img/ritual-02-balance.webp" alt=""></button>
+        <button class="jslot" data-j="0" data-go="p0" data-z="60" aria-label="Conocer Ritual 01 Skin"><img loading="lazy" src="img/ritual-01-skin.webp" alt=""></button>
+        <button class="jslot" data-j="2" data-go="p2" aria-label="Conocer Ritual 03 Rest"><img loading="lazy" src="img/ritual-03-rest.webp" alt=""></button>
       </div>
     </div>
   </div>
@@ -790,11 +835,11 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
       </div>
 
       <div class="st-jar">
-        <div class="jslot st-main" id="stMain" data-z="40"><img src="img/ritual-01-skin.jpg" alt=""><img src="img/ritual-02-balance.jpg" alt=""><img src="img/ritual-03-rest.jpg" alt=""></div>
+        <div class="jslot st-main" id="stMain" data-z="40"><img loading="lazy" src="img/ritual-01-skin.webp" alt=""><img loading="lazy" src="img/ritual-02-balance.webp" alt=""><img loading="lazy" src="img/ritual-03-rest.webp" alt=""></div>
         <div class="st-shelf" role="group" aria-label="Ir a cada producto">
-          <button data-go="p0"><span class="jslot" data-j="0"><img src="img/ritual-01-skin.jpg" alt=""></span><small>Skin</small></button>
-          <button data-go="p1"><span class="jslot" data-j="1"><img src="img/ritual-02-balance.jpg" alt=""></span><small>Balance</small></button>
-          <button data-go="p2"><span class="jslot" data-j="2"><img src="img/ritual-03-rest.jpg" alt=""></span><small>Rest</small></button>
+          <button data-go="p0"><span class="jslot" data-j="0"><img loading="lazy" src="img/ritual-01-skin.webp" alt=""></span><small>Skin</small></button>
+          <button data-go="p1"><span class="jslot" data-j="1"><img loading="lazy" src="img/ritual-02-balance.webp" alt=""></span><small>Balance</small></button>
+          <button data-go="p2"><span class="jslot" data-j="2"><img loading="lazy" src="img/ritual-03-rest.webp" alt=""></span><small>Rest</small></button>
         </div>
       </div>
     </div>
@@ -816,7 +861,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
   <div class="kids panel" id="kids" style="--n:2">
     <div class="wrap fijo">
       <div class="split">
-        <div class="pic" id="kPic"><span class="kf on"><img src="img/kids-grow.jpg" alt="Frasco Ritual Kids Grow"></span><span class="kf"><img src="img/kids-dream.jpg" alt="Frasco Ritual Kids Dream"></span></div>
+        <div class="pic" id="kPic"><span class="kf on"><img loading="lazy" src="img/kids-grow.webp" alt="Frasco Ritual Kids Grow"></span><span class="kf"><img loading="lazy" src="img/kids-dream.webp" alt="Frasco Ritual Kids Dream"></span></div>
         <div class="stack">
           <span class="logo">RITUAL <span>K</span><span>I</span><span>D</span><span>S</span></span>
           <h2 class="h2" id="kTitle"></h2>
@@ -851,7 +896,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
         <p class="sk-made">Nuestros preparados personalizados se elaboran en <b>Jovan Farmacia Especializada</b>.</p>
         <a class="link" href="#skincare" id="toFinder">Hacer el test <i>↓</i></a>
       </div>
-      <div class="nicho"><div class="pic"><img src="img/sk-serums-marmol.jpg" alt="Los cinco sérums JOVAN Skincare sobre mármol"></div></div>
+      <div class="nicho"><div class="pic"><img loading="lazy" src="img/sk-serums-marmol.webp" alt="Los cinco sérums JOVAN Skincare sobre mármol"></div></div>
     </div>
   </div>
 
@@ -903,7 +948,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
 <section class="view" data-view="farmacia" hidden>
   <div class="fa-hero sec panel" style="padding-top:clamp(2.5rem,5vw,4.5rem)">
     <div class="wrap">
-      <div class="placa-wrap"><img class="placa" src="img/placa.jpg" alt="JOVAN Farmacia Especializada, placa de azulejos azul marino y marfil"></div>
+      <div class="placa-wrap"><img class="placa" width="1300" height="804" loading="lazy" src="img/placa.webp" alt="JOVAN Farmacia Especializada, placa de azulejos azul marino y marfil"></div>
       <div class="stack center">
         <h1 class="headline">Orientación y <em>formulación magistral</em></h1>
         <p class="lead">Piel, cuero cabelludo y uñas. Escríbenos si tienes una receta, o si tienes una inquietud y quieres saber por dónde empezar.</p>
@@ -1010,7 +1055,7 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
 <footer>
   <div class="cenefa" data-tile="azulejo" aria-hidden="true"></div>
   <div class="wrap">
-    <div><div class="fm"><img src="img/placa.jpg" alt="JOVAN Farmacia Especializada" style="height:90px;width:auto"></div><p>Farmacia especializada, suplementos y cuidado de la piel.</p></div>
+    <div><div class="fm"><img src="img/placa-mini.webp" alt="JOVAN Farmacia Especializada" width="146" height="90" loading="lazy" style="height:90px;width:auto"></div><p>Farmacia especializada, suplementos y cuidado de la piel.</p></div>
     <div><h4>Healthcare</h4><a href="#healthcare">Ritual</a><a href="#healthcare">Cápsulas</a><a href="#ritual-kids">Ritual Kids</a></div>
     <div><h4>Skincare</h4><a href="#skincare">Personaliza tu fórmula</a><a href="#skincare">La línea</a></div>
     <div><h4>Farmacia</h4><a href="#farmacia">Orientación</a><a href="#consulta">Hacer una consulta</a><a href="#sobre-mi">Sobre mí</a></div>
@@ -1047,7 +1092,7 @@ function armCenefas(view){
   const ts=Math.round(Math.min(64,Math.max(38,innerWidth/26)));
   (view?[...view.querySelectorAll('.cenefa'),...document.querySelectorAll('footer .cenefa')]:[]).forEach(el=>{
     const n=Math.ceil(innerWidth/ts)+1;el.style.setProperty('--ts',ts+'px');el.classList.remove('on');
-    el.classList.remove('done');let h='';for(let c=0;c<n;c++)h+=`<i style="background-image:url(img/${el.dataset.tile||TILEIMG[current]}.jpg);background-position:${c%2?'100% 0%':'0% 0%'};--d:${(c/n*1.1+Math.random()*.08).toFixed(3)}s;--rz0:${((Math.random()-.5)*40)|0}deg"></i>`;
+    el.classList.remove('done');let h='';for(let c=0;c<n;c++)h+=`<i style="background-image:url(img/${el.dataset.tile||TILEIMG[current]}.webp);background-position:${c%2?'100% 0%':'0% 0%'};--d:${(c/n*1.1+Math.random()*.08).toFixed(3)}s;--rz0:${((Math.random()-.5)*40)|0}deg"></i>`;
     el.innerHTML=h;cenIO.observe(el);
   });
 }
@@ -1055,7 +1100,7 @@ function armCenefas(view){
 function target(){let h=(location.hash||'#inicio').slice(1),anchor=null;if(ALIAS[h]){anchor=ALIAS[h][1];h=ALIAS[h][0];}if(!(h in HOUSE))h='inicio';return [h,anchor];}
 function route(){
   const [h,anchor]=target();
-  const changed=h!==current;current=h;document.body.dataset.house=h;
+  document.documentElement.removeAttribute('data-ini');const changed=h!==current;current=h;document.body.dataset.house=h;
   document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==h);
   $('houseName').textContent=HOUSE[h];
   document.querySelectorAll('nav.main a').forEach(a=>{if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -1073,12 +1118,12 @@ let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>armC
   const view=document.querySelector('[data-view="inicio"]'),ap=$('apertura'),stage=$('apStage'),wall=$('apTiles'),panel=$('apPanel');
   const hint=$('apHint'),head=$('apHead'),mark=document.querySelector('.top .mark'),top=document.querySelector('.top');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const IW=1300,IH=804,C=8,R=5,CW=IW/C,CH=IH/R;          // placa.jpg: 8 x 5 azulejos, el logo ocupa las 6 x 3 del centro
+  const IW=1300,IH=804,C=8,R=5,CW=IW/C,CH=IH/R;          // placa.webp: 8 x 5 azulejos, el logo ocupa las 6 x 3 del centro
   const cards=[...stage.querySelectorAll('.ap-card')];
   const CHOSEN=[[4,1],[4,4],[4,7]];                       // azulejos de la placa que se vuelven Healthcare, Skincare, Farmacia
   // cada carta muestra un azulejo de la placa recortado entero (flor, arco, arco)
   // en reposo muestran su pedazo exacto de la placa; al deslizar pasan al azulejo recortado con relieve
-  cards.forEach((c,k)=>{const fr=c.querySelector('.front'),[r,cc]=CHOSEN[k];fr.style.backgroundPosition=`${cc/(C-1)*100}% ${r/(R-1)*100}%`;fr.style.setProperty('--clean',`url(img/tile-${['flor','arco','flor'][k]}.jpg)`);});
+  cards.forEach((c,k)=>{const fr=c.querySelector('.front'),[r,cc]=CHOSEN[k];fr.style.backgroundPosition=`${cc/(C-1)*100}% ${r/(R-1)*100}%`;fr.style.setProperty('--clean',`url(img/tile-${['flor','arco','flor'][k]}.webp)`);});
   cards.forEach(c=>c.addEventListener('focus',()=>{const r=ap.getBoundingClientRect();if(r.top>-(ap.offsetHeight-innerHeight)*.8)scrollTo({top:scrollY+r.top+ap.offsetHeight-innerHeight,behavior:reduce?'auto':'smooth'});}));
   const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},lerp=(a,b,t)=>a+(b-a)*t,ease=v=>1-Math.pow(1-cl(v),3),
         back=v=>{v=cl(v);const k=1.6;return 1+(k+1)*Math.pow(v-1,3)+k*Math.pow(v-1,2);};
@@ -1227,15 +1272,15 @@ comp.addEventListener('click',e=>{if(e.target===comp)closeComp();});
 
 /* ---------- Cápsulas ---------- */
 const CAPS=[
- {name:'FLORA',in:'Complejo probiótico de 4 cepas',focus:'Tu ritual de cuidado digestivo, con foco en la microbiota intestinal.',img:'flora.jpg'},
- {name:'VITA',in:'NMN + coenzima Q10',focus:'Una fórmula inspirada en la ciencia de la energía celular y el envejecimiento saludable.',img:'vita.jpg'},
- {name:'SEDA',in:'Biotina + ácido hialurónico + vitamina C',focus:'Tu ritual en cápsulas para el cuidado de la piel y el cabello.',img:'seda.jpg'}
+ {name:'FLORA',in:'Complejo probiótico de 4 cepas',focus:'Tu ritual de cuidado digestivo, con foco en la microbiota intestinal.',img:'flora.webp'},
+ {name:'VITA',in:'NMN + coenzima Q10',focus:'Una fórmula inspirada en la ciencia de la energía celular y el envejecimiento saludable.',img:'vita.webp'},
+ {name:'SEDA',in:'Biotina + ácido hialurónico + vitamina C',focus:'Tu ritual en cápsulas para el cuidado de la piel y el cabello.',img:'seda.webp'}
 ];
 $('capsGrid').innerHTML=CAPS.map(c=>`<article class="cap"><div class="pic${c.img?'':' empty'}">${c.img?`<img src="img/${c.img}" alt="Frasco ${c.name}" loading="lazy">`:'<span class="ph">Imagen pendiente</span>'}</div><h3>${c.name}</h3><p><b>${c.in}</b><em>${c.focus}</em></p></article>`).join('');
 
 /* ---------- Ritual Kids ---------- */
-const KIDS={day:{t:'<em>Grow</em>, para el día',img:'kids-grow.jpg',d:'Multivitamínico en gomitas para la rutina de día. Un ritual diario para crecer fuerte y feliz.'},
- night:{t:'<em>Dream</em>, para la noche',img:'kids-dream.jpg',d:'Gomitas con melatonina y extractos naturales para el momento de acostarse. Un ritual de noche para relajarse y descansar.'}};
+const KIDS={day:{t:'<em>Grow</em>, para el día',img:'kids-grow.webp',d:'Multivitamínico en gomitas para la rutina de día. Un ritual diario para crecer fuerte y feliz.'},
+ night:{t:'<em>Dream</em>, para la noche',img:'kids-dream.webp',d:'Gomitas con melatonina y extractos naturales para el momento de acostarse. Un ritual de noche para relajarse y descansar.'}};
 /* recorrido fijo: el bloque queda quieto y cambia de paso al bajar; ir(i) lleva al paso i (botones) */
 function recorrido(el,n,pintar){
   let cur=-1;
@@ -1278,7 +1323,7 @@ function vitrina(el,titulo,nota,L){
   el.innerHTML=`<div class="fijo"><div class="sh-txt"><div class="sh-head"><h2>${titulo}</h2><span>${nota}</span></div>
    <div class="sh-pasos">${L.map(x=>`<article class="sh-paso"><span class="sh-para">Para</span><h3>${x.t}</h3>${x.d?`<p class="sh-d">${x.d}</p>`:''}<div class="sh-prod"><b>${x.p}</b><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></div></article>`).join('')}</div>
    <div class="sh-tabs" role="group" aria-label="${titulo}">${L.map(x=>`<button type="button" aria-label="${x.p}"><i></i><span>${x.tab}</span></button>`).join('')}</div></div>
-   <div class="nicho alto"><div class="pic">${L.map(x=>`<div class="sh-f"><img src="img/${x.img}.jpg" alt="${x.p}"></div>`).join('')}</div></div></div>`;
+   <div class="nicho alto"><div class="pic">${L.map(x=>`<div class="sh-f"><img loading="lazy" src="img/${x.img}.webp" alt="${x.p}"></div>`).join('')}</div></div></div>`;
   const P=[...el.querySelectorAll('.sh-paso')],F=[...el.querySelectorAll('.sh-f')],B=[...el.querySelectorAll('.sh-tabs button')];
   const ir=recorrido(el,L.length,i=>{
     const c=L[i].c;el.style.setProperty('--c',c);el.style.setProperty('--cs',mezcla(c,'#F7F3EE',.17));el.style.setProperty('--cl',mezcla(c,'#D9CFC3',.6));
@@ -1429,9 +1474,13 @@ const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/';
 let started=false;
 async function start(){
   if(started)return;started=true;
-  const THREE=await import(CDN+'+esm');
-  const {GLTFLoader}=await import(CDN+'examples/jsm/loaders/GLTFLoader.js/+esm');
-  const {RoomEnvironment}=await import(CDN+'examples/jsm/environments/RoomEnvironment.js/+esm');
+  const MODELS=['ritual-01-skin','ritual-01-skin','ritual-03-rest']; // Balance todavía usa el frasco de Skin hasta tener su modelo
+  const FILE=location.protocol==='file:';
+  const bajar=async(u,t)=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r[t]();};
+  // biblioteca, geometría y etiquetas se piden a la vez, no una después de otra
+  const DATOS={};
+  if(!FILE)new Set(MODELS).forEach(n=>{DATOS[n]=Promise.all([bajar(`img/${n}.json`,'json'),bajar(`img/${n}-label.webp`,'arrayBuffer')]);DATOS[n].catch(()=>{});});
+  const [THREE,{GLTFLoader},{RoomEnvironment}]=await Promise.all(['+esm','examples/jsm/loaders/GLTFLoader.js/+esm','examples/jsm/environments/RoomEnvironment.js/+esm'].map(m=>import(CDN+m)));
   const cv=document.getElementById('jarCanvas');
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -1448,21 +1497,18 @@ async function start(){
   const sc=document.createElement('canvas');sc.width=sc.height=128;const g=sc.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
   gr.addColorStop(0,'rgba(40,25,20,.5)');gr.addColorStop(.55,'rgba(40,25,20,.18)');gr.addColorStop(1,'rgba(40,25,20,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
   const shMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false});
-  // Cada modelo viaja como glTF (.json + etiqueta .jpg) y se rearma como GLB en memoria.
+  // Cada modelo viaja como glTF (.json + etiqueta .webp) y se rearma como GLB en memoria.
   // Abierta directo desde el archivo (file://), el navegador bloquea fetch: se usa img/<modelo>.js
-  // Balance todavía usa el frasco de Skin hasta tener su modelo.
-  const MODELS=['ritual-01-skin','ritual-01-skin','ritual-03-rest'];
   const b64=t=>{const r=atob(t),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;};
-  const FILE=location.protocol==='file:';
   async function loadModel(name){
     let gj,label=null;
     if(FILE){
       if(!(window.JOVAN_JARS&&JOVAN_JARS[name]))await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=`img/${name}.js`;sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc);});
       gj=JSON.parse(JSON.stringify(JOVAN_JARS[name].gltf));label=b64(JOVAN_JARS[name].label);
-    }else gj=await (await fetch(`img/${name}.json`)).json();
+    }else{const [j,l]=await DATOS[name];gj=JSON.parse(JSON.stringify(j));label=new Uint8Array(l);}
     let bin=b64(gj.buffers[0].uri.split(',')[1]);delete gj.buffers[0].uri;
     if(label){const off=Math.ceil(bin.length/4)*4,nb=new Uint8Array(off+label.length);nb.set(bin);nb.set(label,off);bin=nb;
-      gj.bufferViews.push({buffer:0,byteOffset:off,byteLength:label.length});gj.images[0]={bufferView:gj.bufferViews.length-1,mimeType:'image/jpeg'};}
+      gj.bufferViews.push({buffer:0,byteOffset:off,byteLength:label.length});gj.images[0]={bufferView:gj.bufferViews.length-1,mimeType:'image/webp'};}
     gj.buffers[0].byteLength=bin.length;
     const pad=(n)=>(4-n%4)%4,enc=new TextEncoder().encode(JSON.stringify(gj));
     const jl=enc.length+pad(enc.length),bl=bin.length+pad(bin.length),glb=new Uint8Array(12+8+jl+8+bl),dv=new DataView(glb.buffer);
@@ -1481,6 +1527,12 @@ async function start(){
     grp.visible=false;scene.add(grp);
     return {grp,spin,x:0,y:0,s:0,z:0,init:false};
   });
+  // sube texturas y compila antes de mostrarlos, así no hay un tirón al aparecer
+  const pausa=()=>new Promise(r=>setTimeout(r));
+  const tex=new Set();scene.traverse(o=>{if(o.material)for(const k in o.material){const v=o.material[k];if(v&&v.isTexture)tex.add(v);}});
+  for(const t of tex){await pausa();renderer.initTexture(t);}
+  await pausa();jars.forEach(J=>J.grp.visible=true);
+  try{await renderer.compileAsync(scene,cam);}finally{jars.forEach(J=>J.grp.visible=false);}
   document.body.classList.add('gl3d');document.documentElement.classList.remove('gl-wait');
   const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sm=t=>t*t*(3-2*t);
@@ -1530,5 +1582,7 @@ function go(){if(!waitT)waitT=setTimeout(fallback,12000);start().catch(fallback)
 function maybe(){if(document.body.dataset.house==='healthcare')go();}
 addEventListener('hashchange',maybe);maybe();
 // desde cualquier otra sección, se precarga en segundo plano para que Healthcare abra con el 3D listo
-addEventListener('load',()=>setTimeout(()=>{if(!started)(window.requestIdleCallback||setTimeout)(()=>start().catch(fallback));},1500));
+addEventListener('load',()=>setTimeout(()=>{if(!started&&!(navigator.connection&&navigator.connection.saveData))(window.requestIdleCallback||setTimeout)(()=>start().catch(fallback));},1500));
 </script>
+</body>
+</html>
