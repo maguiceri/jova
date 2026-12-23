@@ -287,7 +287,12 @@ html[data-ini] main{min-height:100vh}
 
 .topics{margin-top:2.4rem}
 .topics .chip[aria-pressed="true"]{background:var(--fa);border-color:var(--fa)}
-.case{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.6rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+.cases{margin-top:2.6rem}
+.case{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);padding-block:2.2rem;border-top:1px solid var(--line);animation:caseIn .5s ease both}
+@keyframes caseIn{from{opacity:0;transform:translateY(10px)}}
+.case-t{grid-column:1/-1;margin:0 0 -.6rem;font-family:var(--f-mark);font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--fa)}
+.cases-vacio{padding-top:2.2rem;border-top:1px solid var(--line);color:var(--mute);font-style:italic;font-size:1.15rem;margin:0}
+.cases-cta{margin:0;padding-top:1.6rem;border-top:1px solid var(--line)}
 .case h4{font-family:var(--f-mark);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:.7rem}
 .case .big{font-family:var(--f-serif);font-size:1.6rem;line-height:1.25}
 .case ul{margin:0;padding:0;list-style:none;display:grid;gap:.3rem}
@@ -964,10 +969,10 @@ if(h==='inicio'||h==='farmacia'){var l=document.createElement('link');l.rel='pre
   <div class="wrap sec panel">
     <div class="split" style="align-items:end">
       <h2 class="h2">¿Qué <em>te preocupa</em>?</h2>
-      <p class="lead">Elige un tema y te contamos qué podemos ofrecerte desde la farmacia, en qué presentación y cuándo conviene ver a un médico.</p>
+      <p class="lead">Elige uno o varios temas y te contamos qué podemos ofrecerte desde la farmacia, en qué presentación y cuándo conviene ver a un médico.</p>
     </div>
     <div class="topics chips" id="tiles"></div>
-    <div class="case" id="case"></div>
+    <div class="cases" id="case" aria-live="polite"></div>
   </div>
 
   <div class="wrap sec panel" style="padding-top:0">
@@ -1434,7 +1439,7 @@ const TOPICS=[
  {k:'unas',t:'Cambios en las uñas',can:'Según lo que observes, te orientamos sobre una solución o laca para uñas.',pres:['Solución para uñas','Laca'],med:'Si el cambio persiste o se extiende a otras uñas, conviene una evaluación médica.'},
  {k:'otras',t:'Jarabes, pastas dentales y otras',can:'También preparamos otras formas farmacéuticas a partir de una prescripción.',pres:['Jarabes','Pastas dentales','Otras según receta'],med:'Para estas preparaciones solemos partir de una receta. Si no la tienes, cuéntanos tu caso.'}
 ];
-let topic='caspa';
+const elegidos=new Set(['caspa']); // se pueden marcar varios
 $('tiles').innerHTML=TOPICS.map(t=>`<button class="chip" data-k="${t.k}">${t.t}</button>`).join('');
 const OPC=[...TOPICS.map(t=>[t.k,t.t]),['receta','Preparación con receta'],['otro','Otro tema']];
 $('faTopics').innerHTML='<p>Puedes marcar más de uno</p>'+OPC.map(([k,t])=>`<label><input type="checkbox" name="tema" value="${k}"><span>${t}</span></label>`).join('');
@@ -1447,12 +1452,14 @@ $('faTopics').addEventListener('change',verTemas);
 document.addEventListener('click',e=>{if(!e.target.closest('#faMs'))abrirTemas(false);});
 $('faMs').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('faTopics').hidden){abrirTemas(false);$('faTopicB').focus();}});
 function paintTopic(){
-  const t=TOPICS.find(x=>x.k===topic);
-  $('tiles').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===topic));
-  $('case').innerHTML=`<div><h4>Desde la farmacia</h4><p class="big">${t.can}</p></div><div><h4>Presentaciones habituales</h4><ul>${t.pres.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h4>Cuándo ver a un médico</h4><p class="med">${t.med}</p><p style="margin-top:1.2rem"><a class="link" href="#consulta" data-topic="${t.k}">Consultar sobre esto <i>→</i></a></p></div>`;
+  $('tiles').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',elegidos.has(b.dataset.k)));
+  const L=TOPICS.filter(t=>elegidos.has(t.k)),varios=L.length>1,prev=new Set([...$('case').querySelectorAll('.case')].map(c=>c.dataset.k));
+  if(!L.length){$('case').innerHTML='<p class="cases-vacio">Elige al menos un tema para ver cómo podemos ayudarte.</p>';return;}
+  $('case').innerHTML=L.map(t=>`<div class="case" data-k="${t.k}"${prev.has(t.k)?' style="animation:none"':''}>${varios?`<h3 class="case-t">${t.t}</h3>`:''}<div><h4>Desde la farmacia</h4><p class="big">${t.can}</p></div><div><h4>Presentaciones habituales</h4><ul>${t.pres.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h4>Cuándo ver a un médico</h4><p class="med">${t.med}</p>${varios?'':`<p style="margin-top:1.2rem"><a class="link" href="#consulta" data-topic="${t.k}">Consultar sobre esto <i>→</i></a></p>`}</div></div>`).join('')
+    +(varios?`<p class="cases-cta"><a class="link" href="#consulta" data-topic="${L.map(t=>t.k).join(' ')}">Consultar sobre estos ${L.length} temas <i>→</i></a></p>`:'');
 }
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){topic=b.dataset.k;paintTopic();}});
-$('case').addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){marcar(a.dataset.topic,true);setMode('duda');}});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){const k=b.dataset.k;elegidos.has(k)?elegidos.delete(k):elegidos.add(k);paintTopic();}});
+$('case').addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){setMode('duda');a.dataset.topic.split(' ').forEach(k=>marcar(k,true));}});
 paintTopic();
 function setMode(m){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
