@@ -554,7 +554,8 @@ form.fa select:invalid{color:var(--mute)}
 .fijo{position:sticky;top:var(--hdr,76px);height:calc(100vh - var(--hdr,76px));height:calc(100svh - var(--hdr,76px))}
 .kids,.show{height:calc(var(--n)*70vh + 100vh)}
 .kids .fijo{display:grid;align-items:center}
-.kids .pic{position:relative;max-width:min(100%,480px,62vh)}
+.kids .pic{position:relative;max-width:min(100%,480px,62vh);overflow:hidden;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)} /* el frasco entra desde abajo sin salirse del círculo */
+/* fotos de Kids con fondo blanco puro (255), igual que el círculo */
 .kf{position:absolute;inset:0;opacity:0;transform:translateY(22%) scale(.9);transition:opacity .55s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .kf.on{opacity:1;transform:none;transition-delay:.12s}
 .show{background:var(--cs,var(--linen));transition:background .9s ease}
