@@ -622,6 +622,24 @@ form.fa .ms-o input{width:18px;height:18px;flex:none;margin:0;padding:0;accent-c
 .rv.in img{transform:none;filter:none}
 .rv.in:hover img,a:hover .rv.in img{transform:scale(1.05);transition-delay:0s;transition-duration:1.2s}
 @media (prefers-reduced-motion:reduce){.rv,.rv img{opacity:1!important;transform:none!important;filter:none!important}}
+/* Textos animados: cada letra se asienta como un azulejo (llega ampliada y desenfocada y se fija en su lugar);
+   la parte destacada se "esmalta": entra en tinta y termina en el color de la sección.
+   Antetítulos: se descubren de izquierda a derecha, como una hilera de azulejos. Párrafos: suben suaves después del título. */
+.tx .w{display:inline-block;white-space:nowrap}
+.tx .ch{display:inline-block}
+.tx:not(.in) .ch,.tf:not(.in){opacity:0}
+.tx.in .ch{animation:letra .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * var(--st,24ms))}
+.tx.in em .ch{animation-name:letra-em}
+@keyframes letra{0%{opacity:0;transform:translateY(.3em) scale(1.55);filter:blur(5px)}55%{opacity:1;filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+@keyframes letra-em{0%{opacity:0;transform:translateY(.3em) scale(1.55);filter:blur(5px);color:var(--ink)}60%{opacity:1;filter:blur(0);color:var(--ink)}to{opacity:1;transform:none;filter:none}}
+.st-blk:not(.on) .tx .ch,.sh-paso:not(.on) .tx .ch{animation:none}
+.tf.in{animation:texto .9s cubic-bezier(.2,.8,.2,1) var(--td,.45s) both}
+.tf.in.kicker,.tf.in.st-num,.tf.in.sh-para{animation:hilera 1s cubic-bezier(.65,0,.35,1) 0s both}
+@keyframes texto{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hilera{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.st-blk:not(.on) .tf,.sh-paso:not(.on) .tf{animation:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tx .ch,.tf{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -1212,7 +1230,34 @@ let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>armC
 /* ---------- imágenes animadas ---------- */
 const RV_SEL='.nicho,.pic,.r-photo,.hc-trio figure,.prod,.cap,.placa-wrap,.portrait';
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rvIO.unobserve(e.target);e.target.classList.add('in');}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+/* ---------- Textos animados ---------- */
+const TX_SEL='.headline,.h2,.st-name,.sh-paso h3,.sh-head h2,.cap h3',TF_SEL='.kicker,.lead,.st-num,.sh-para,.st-tag,.sh-d';
+const txIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){txIO.unobserve(e.target);e.target.classList.add('in');}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+// parte el título en letras (agrupadas por palabra para que no se corten); los lectores de pantalla leen el texto entero
+function letras(el){
+  if(REDUCE||!el)return;
+  if(!el.dataset.txo)el.dataset.txo=el.innerHTML;
+  const tpl=document.createElement('div');tpl.innerHTML=el.dataset.txo;
+  let i=0;
+  const arma=(src,dst)=>src.childNodes.forEach(n=>{
+    if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(pal=>{if(!pal)return;if(/^\s+$/.test(pal)){dst.appendChild(document.createTextNode(' '));return;}
+      const w=document.createElement('span');w.className='w';for(const c of pal){const ch=document.createElement('span');ch.className='ch';ch.textContent=c;ch.style.setProperty('--i',i++);w.appendChild(ch);}dst.appendChild(w);});}
+    else if(n.nodeType===1){const c=n.cloneNode(false);dst.appendChild(c);arma(n,c);}
+  });
+  const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');arma(tpl,vis);
+  const sr=document.createElement('span');sr.className='sr';sr.textContent=tpl.textContent;
+  el.replaceChildren(sr,vis);
+  el.style.setProperty('--st',Math.min(24,750/Math.max(i,1)).toFixed(1)+'ms');  // títulos largos: las letras llegan más seguidas
+  el.classList.add('tx');
+}
+function relanzar(el){if(!el||REDUCE)return;el.classList.remove('in');void el.offsetWidth;el.classList.add('in');}
+function armText(view){
+  if(REDUCE||!view)return;
+  view.querySelectorAll(TX_SEL).forEach(el=>{if(el.closest('.ap'))return;if(!el.classList.contains('tx'))letras(el);el.classList.remove('in');txIO.observe(el);});
+  view.querySelectorAll(TF_SEL).forEach(el=>{if(el.closest('.ap'))return;el.classList.add('tf');el.classList.remove('in');txIO.observe(el);});
+}
 function armReveal(view){
+  armText(view);
   if(REDUCE||!view)return;
   view.querySelectorAll(RV_SEL).forEach(el=>{
     if(el.classList.contains('rv')||el.closest('.ap')||(el.parentElement&&el.parentElement.closest('.rv')))return;
@@ -1302,7 +1347,7 @@ function recorrido(el,n,pintar){
   return i=>{const {hdr,r,run}=medir();scrollTo({top:scrollY+r.top-hdr+(i+.5)/n*run,behavior:REDUCE?'auto':'smooth'});};
 }
 function setKids(i){
-  const k=i?'night':'day',d=KIDS[k];$('kids').classList.toggle('night',!!i);$('kTitle').innerHTML=d.t;$('kDesc').textContent=d.d;
+  const k=i?'night':'day',d=KIDS[k];$('kids').classList.toggle('night',!!i);const kt=$('kTitle'),nuevo=kt.dataset.txo!==d.t;if(nuevo){kt.innerHTML=d.t;delete kt.dataset.txo;kt.classList.remove('tx');letras(kt);if(kt.classList.contains('in'))relanzar(kt);}$('kDesc').textContent=d.d;if(nuevo&&$('kDesc').classList.contains('in'))relanzar($('kDesc'));
   $('kPic').querySelectorAll('.kf').forEach((f,j)=>f.classList.toggle('on',j===i));
   document.querySelectorAll('.toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
 }
@@ -1367,9 +1412,13 @@ const A={},AX={};let tI=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opt=o=>Array.isArray(o)?o:[o,o];
 function answered(q){const v=A[q.k];return q.type==='rank'||q.type==='multi'?!!(v&&v.length):!!v;}
+let tVisto=-1;
+function animTest(){const L=$('tStep').querySelector('legend,.h2');if(!L||REDUCE)return;
+  if(tVisto===tI){letras(L);L.classList.add('in');L.querySelectorAll('.ch').forEach(c=>c.style.animation='none');return;}
+  tVisto=tI;letras(L);relanzar(L);}
 function drawStep(){
   const test=$('test');
-  if(tI>=QS.length){drawSummary();return;}
+  if(tI>=QS.length){drawSummary();animTest();return;}
   const q=QS[tI],v=A[q.k];
   $('tCount').textContent=`Pregunta ${tI+1} de ${QS.length}`;$('tBar').style.width=((tI+1)/QS.length*100)+'%';
   const sel=k=>q.type==='rank'||q.type==='multi'?(v||[]).includes(k):v===k;
@@ -1380,6 +1429,7 @@ function drawStep(){
    ${ex?`<label class="t-extra">${q.extra.label}${q.extra.area?`<textarea id="tExtra" rows="3">${esc(AX[q.k]||'')}</textarea>`:`<input id="tExtra" value="${esc(AX[q.k]||'')}">`}</label>`:''}</fieldset>`;
   $('tNav').hidden=false;$('tBack').style.visibility=tI?'visible':'hidden';
   $('tNext').disabled=!answered(q);$('tNext').textContent=tI===QS.length-1?'Ver mi resumen':'Siguiente';
+  animTest();
   const x=$('tExtra');if(x)x.addEventListener('input',()=>AX[q.k]=x.value);
 }
 $('tStep').addEventListener('click',e=>{
@@ -1428,7 +1478,7 @@ function drawSummary(){
   $('tAsk').addEventListener('click',()=>{$('tForm').hidden=false;$('tAsk').hidden=true;$('tForm').querySelector('input').focus();});
   $('tEdit').addEventListener('click',()=>{tI=0;drawStep();});
   $('tForm').addEventListener('submit',e=>{e.preventDefault();
-    $('tStep').innerHTML=`<div class="t-sum t-done"><span class="t-mark" aria-hidden="true">✓</span><h2 class="h2">Recibimos <em>tus respuestas</em></h2><p>El equipo de Jovan Skincare las revisará y se pondrá en contacto contigo para cotizar tu fórmula personalizada.</p><p><span class="ph">Prototipo: el envío real se conecta al publicar la web</span></p></div>`;});
+    $('tStep').innerHTML=`<div class="t-sum t-done"><span class="t-mark" aria-hidden="true">✓</span><h2 class="h2">Recibimos <em>tus respuestas</em></h2><p>El equipo de Jovan Skincare las revisará y se pondrá en contacto contigo para cotizar tu fórmula personalizada.</p><p><span class="ph">Prototipo: el envío real se conecta al publicar la web</span></p></div>`;tVisto=-9;animTest();});
 }
 drawStep();
 /* ---------- Farmacia ---------- */
