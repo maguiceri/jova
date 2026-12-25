@@ -670,12 +670,6 @@ nav.main a::after,.link::after,.quote .who a::after,.wa-num a::after,footer a::a
 .ben-list.rvp li{opacity:0}
 .ben-list.rvp.in li{animation:texto .9s cubic-bezier(.2,.8,.2,1) calc(var(--k) * .18s + .3s) both}
 @media (prefers-reduced-motion:reduce){.pasos.rvp li,.ben-list.rvp li,.pasos.rvp .med,.pasos.rvp .core>*{opacity:1!important;animation:none!important}}
-/* ---------- Velo de azulejos sobre los títulos: una hilera de azulejos chicos cubre el título y se retira
-   de izquierda a derecha (cada pieza se achica girando) mientras las letras se asientan debajo ---------- */
-.tx{position:relative}
-.velo{position:absolute;inset:-.12em -.2em;display:grid;pointer-events:none;z-index:1}
-.velo i{background-size:200% 200%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(31,50,84,.12),0 4px 8px -5px rgba(20,24,40,.45);animation:pieza .8s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d)}
-@keyframes pieza{0%{transform:none;opacity:1}100%{transform:scale(0) rotate(90deg);opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.tx .ch,.tf{opacity:1!important;animation:none!important}}
 </style>
@@ -1270,17 +1264,7 @@ const RV_SEL='.nicho,.pic,.r-photo,.hc-trio figure,.prod,.cap,.placa-wrap,.portr
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rvIO.unobserve(e.target);e.target.classList.add('in');}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
 /* ---------- Textos animados ---------- */
 const TX_SEL='.headline,.h2,.st-name,.sh-paso h3,.sh-head h2,.cap h3',TF_SEL='.kicker,.lead,.st-num,.sh-para,.st-tag,.sh-d';
-const txIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){txIO.unobserve(e.target);e.target.classList.add('in');if(e.target.matches('.headline,.h2')&&!e.target.closest('.st-blk,.sh-paso,.fijo,.t-q'))velo(e.target);}}),{threshold:.35,rootMargin:'0px 0px -14% 0px'});
-function velo(el){
-  el.querySelector('.velo')?.remove();
-  const r=el.getBoundingClientRect(),fs=parseFloat(getComputedStyle(el).fontSize),t=Math.max(22,Math.round(fs*.78));
-  const cols=Math.max(1,Math.round((r.width+fs*.4)/t)),rows=Math.max(1,Math.round((r.height+fs*.24)/t));
-  const img=`url(img/${TILEIMG[current]||'azulejo'}.webp)`,v=document.createElement('span');
-  v.className='velo';v.setAttribute('aria-hidden','true');v.style.gridTemplateColumns=`repeat(${cols},1fr)`;v.style.gridTemplateRows=`repeat(${rows},1fr)`;
-  let h='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)h+=`<i style="background-image:${img};background-position:${(x+y)%2?'100% 0%':'0% 0%'};--d:${(x*.045+y*.08+Math.random()*.04).toFixed(3)}s"></i>`;
-  v.innerHTML=h;el.appendChild(v);
-  setTimeout(()=>v.remove(),(cols*.045+rows*.08+.95)*1000);
-}
+const txIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){txIO.unobserve(e.target);e.target.classList.add('in');}}),{threshold:.35,rootMargin:'0px 0px -14% 0px'});
 // parte el título en letras (agrupadas por palabra para que no se corten); los lectores de pantalla leen el texto entero
 function letras(el){
   if(REDUCE||!el)return;
